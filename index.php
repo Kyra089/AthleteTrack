@@ -207,15 +207,14 @@ tbody tr:hover{background:rgba(232,135,30,.045);}
 .bar-col .bar-val{font-size:10.5px;color:var(--tx);font-weight:600;}
 
 /* ── Diverging Bar Chart (Acara vs % Perubahan) ── */
-/* Cadangan acara (AI) */
+/* Cadangan acara */
 .ca-utama{border-left:6px solid var(--pri);background:var(--pri-l);padding:12px 16px;margin-bottom:12px;}
 .ca-utama.neutral{border-left-color:var(--border-d);background:var(--bg);}
 .ca-utama small{display:block;font-size:12.5px;color:var(--tx2);}
 .ca-utama b{display:block;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:26px;line-height:1.15;text-transform:uppercase;}
-.ca-skrol{overflow-x:auto;}
-.ca-skrol table{min-width:560px;}
-.ca-bar{display:flex;align-items:center;gap:10px;white-space:nowrap;}
-.ca-bar .prog-wrap{flex:1;min-width:80px;}
+.ca-acara{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.ca-acara>div{border:1px solid var(--border);border-radius:4px;padding:10px 12px;font-weight:600;}
+.ca-acara .kp-tag{display:table;margin-top:6px;}
 .ca-nota{font-size:12.5px;color:var(--tx2);margin-top:10px;}
 .gt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
 .gt{border:1px solid var(--border);border-radius:4px;padding:10px 10px 4px;min-width:0;break-inside:avoid;}
@@ -557,6 +556,7 @@ td:last-child{white-space:nowrap;}
   .card,.content>div{min-width:0;}
   .bar-chart{overflow-x:auto;gap:6px;}
   .gt-grid,.rp .gt-grid{grid-template-columns:1fr;}
+  .ca-acara{grid-template-columns:1fr 1fr;}
   .bar-col{min-width:34px;}
 }
 /* ── Animasi ringan: gerakan masuk sahaja, rupa akhir tidak berubah. Dimatikan semasa mencetak dan bagi pengguna "reduced motion". ── */
@@ -1192,7 +1192,7 @@ td:last-child{white-space:nowrap;}
             <div id="prestasi-bar-chart"></div>
           </div>
           <div class="card card-body" style="margin-top:16px;">
-            <div class="card-title">Cadangan Acara (AI)</div>
+            <div class="card-title">Cadangan Acara</div>
             <div id="prestasi-cadangan"></div>
           </div>
         </div>
@@ -2845,7 +2845,7 @@ function renderPrestasiGraf(){
   document.getElementById('prestasi-graf-title').textContent='Graf Prestasi'+(athlete?' · '+PRESTASI_NAMA[athlete]:'');
 }
 function updatePrestasiIndividu(){renderPrestasiIndividuTbl();renderPrestasiGraf();muatCadanganAcara();}
-// Cadangan acara (AI): dikira oleh api/cadangan-acara.php. Jika gagal, bahagian prestasi lain tidak terjejas.
+// Cadangan acara: dikira oleh api/cadangan-acara.php. Jika gagal, bahagian prestasi lain tidak terjejas.
 async function muatCadanganAcara(){
   var el=document.getElementById('prestasi-cadangan'),athlete=document.getElementById('prestasi-athlete').value;
   if(!athlete){el.innerHTML='';return;}
@@ -2856,20 +2856,17 @@ async function muatCadanganAcara(){
   if(document.getElementById('prestasi-athlete').value===athlete)el.innerHTML=html;
 }
 function cadanganAcaraHtml(d){
-  if(!d.cukup_data)return '<div class="ca-utama neutral"><b>Belum cukup data</b><small>Atlet perlu mempunyai rekod sekurang-kurangnya 2 acara dalam 4 bulan terkini, dan kelab perlu sekurang-kurangnya 10 atlet lain bagi setiap acara.</small></div>';
+  if(!d.cukup_data)return '<div class="ca-utama neutral"><b>Belum cukup data</b><small>Rekodkan lebih banyak keputusan ujian untuk mendapatkan cadangan.</small></div>';
   var t=d.acara[0],nama=function(a){return esc(a.split(' (')[0]);};
+  var unit=t.acara.indexOf('(saat)')>-1?' saat':' m';
   var utama=d.cadangan
-    ?'<div class="ca-utama"><small>Acara dicadangkan</small><b>'+nama(d.cadangan)+'</b><small>Bacaan '+t.beza.toFixed(1)+'% lebih baik daripada jangkaan umur '+d.umur+' tahun, mengatasi '+t.diatasi+' daripada '+t.jumlah+' atlet lain selepas umur diambil kira.</small></div>'
-    :'<div class="ca-utama neutral"><b>Tiada acara menonjol</b><small>Acara terkuat setakat ini ialah <strong>'+nama(t.acara)+'</strong>, tetapi belum cukup menonjol untuk dicadangkan. Teruskan latihan umum dan semak semula bulan depan.</small></div>';
-  var baris=d.acara.map(function(a){
-    var u=a.acara.indexOf('(saat)')>-1?' s':' m';
-    var warna=Math.abs(a.beza)<0.05?'var(--tx2)':a.beza>0?'var(--gn)':'var(--rd)';
-    return '<tr><td style="font-weight:'+(a.acara===d.cadangan?700:500)+';">'+nama(a.acara)+'</td><td style="text-align:center;">'+a.bacaan.toFixed(2)+u+'</td><td style="text-align:center;">'+a.jangkaan.toFixed(2)+u+'</td>'+
-      '<td style="text-align:center;font-weight:700;color:'+warna+';">'+(a.beza>0?'+':'')+a.beza.toFixed(1)+'%</td>'+
-      '<td><div class="ca-bar"><div class="prog-wrap"><div class="prog" style="width:'+a.peratus+'%;background:'+(a.acara===d.cadangan?'var(--pri)':'var(--tx3)')+';"></div></div>'+a.diatasi+' / '+a.jumlah+'</div></td></tr>';
-  }).join('');
-  return utama+'<div class="ca-skrol"><table><thead><tr><th>Acara</th><th style="text-align:center;">Purata Atlet</th><th style="text-align:center;">Jangkaan Umur</th><th style="text-align:center;">Beza</th><th>Atlet Diatasi</th></tr></thead><tbody>'+baris+'</tbody></table></div>'+
-    '<div class="ca-nota">'+(d.sebaya<5?'<strong>Keyakinan rendah:</strong> hanya '+d.sebaya+' atlet lain yang hampir sebaya. ':'')+'Purata atlet = bulan ini dan 3 bulan sebelumnya. Cadangan sahaja, keputusan akhir oleh jurulatih.</div>';
+    ?'<div class="ca-utama"><small>Atlet ini paling sesuai untuk</small><b>'+nama(d.cadangan)+'</b><small>Purata keputusannya <strong>'+t.bacaan.toFixed(2)+unit+'</strong>. Kebiasaan bagi umur '+d.umur+' tahun ialah '+t.jangkaan.toFixed(2)+unit+'.</small></div>'
+    :'<div class="ca-utama neutral"><small>Belum ada acara yang menonjol. Paling baik setakat ini:</small><b>'+nama(t.acara)+'</b></div>';
+  // Tahap mengikut peratus atlet lain yang diatasi selepas umur diambil kira.
+  var tahap=function(a){
+    return a.peratus>=75&&a.beza>0?'<span class="kp-tag kp-naik">Menonjol</span>':a.peratus>=40?'<span class="kp-tag kp-kekal">Sederhana</span>':'<span class="kp-tag kp-turun">Perlu latihan</span>';
+  };
+  return utama+'<div class="ca-acara">'+d.acara.map(function(a){return '<div>'+nama(a.acara)+tahap(a)+'</div>';}).join('')+'</div>';
 }
 function updatePrestasiKeseluruhan(){
   var acara=document.getElementById('prestasi-acara-filter').value;
