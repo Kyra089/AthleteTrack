@@ -993,12 +993,12 @@ td:last-child{white-space:nowrap;}
         </div>
         <div class="card" style="padding:0;overflow:hidden;">
           <div style="padding:16px 20px 12px;border-bottom:1px solid var(--border);"><div class="card-title" style="margin-bottom:0;">Sejarah Pembayaran</div></div>
-          <table>
-            <thead><tr><th>Bulan</th><th>Pakej</th><th>Amaun</th><th>Tarikh Bayar</th><th>Status</th></tr></thead>
+          <div style="overflow-x:auto;"><table>
+            <thead><tr><th>Bulan</th><th>Pakej</th><th>Amaun</th><th>Tarikh Bayar</th><th>Status</th><th>Bukti</th></tr></thead>
             <tbody id="sejarah-bayar-tbody">
-              <tr><td colspan="5" style="text-align:center;padding:24px;">Memuatkan rekod pembayaran...</td></tr>
+              <tr><td colspan="6" style="text-align:center;padding:24px;">Memuatkan rekod pembayaran...</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </div></div>
@@ -1635,11 +1635,12 @@ async function muatkanPembayaranAtlet(){
       var st=STATUS_BAYAR[i.status]||STATUS_BAYAR.belum;
       var tebal=(i.status==='belum'||i.status==='ditolak')?'font-weight:600;':'';
       var tarikh=i.tarikh_bayar?'<td>'+formatTarikh(i.tarikh_bayar)+'</td>':'<td style="color:var(--tx3);">–</td>';
-      return '<tr><td style="'+tebal+'">'+esc(i.bulan)+'</td><td>'+esc(i.pakej)+'</td><td style="'+tebal+'">'+rm2(i.jumlah)+'</td>'+tarikh+'<td><span class="badge '+st.badge+'">'+st.teks+'</span></td></tr>';
-    }).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--tx3);padding:24px;">Tiada rekod pembayaran.</td></tr>';
+      return '<tr><td style="'+tebal+'">'+esc(i.bulan)+'</td><td>'+esc(i.pakej)+'</td><td style="'+tebal+'">'+rm2(i.jumlah)+'</td>'+tarikh+'<td><span class="badge '+st.badge+'">'+st.teks+'</span></td>'+
+        (i.ada_bukti?'<td><a class="link" style="font-size:12.5px;" onclick="lihatBukti('+i.id+')">Lihat</a></td>':'<td style="color:var(--tx3);">–</td>')+'</tr>';
+    }).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--tx3);padding:24px;">Tiada rekod pembayaran.</td></tr>';
     refreshAtletInvois();
   }catch(error){
-    tbody.innerHTML='<tr><td colspan="5" style="text-align:center;padding:24px;">Data gagal dimuatkan. Sila cuba lagi.</td></tr>';
+    tbody.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;">Data gagal dimuatkan. Sila cuba lagi.</td></tr>';
     ralat(error);
   }
 }
@@ -3451,5 +3452,6 @@ var PEMUAT_HALAMAN={
   }catch(error){console.error(error);}
 })();
 </script>
+<script src="pembantu.js"></script>
 
 </body></html>
