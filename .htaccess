@@ -1,0 +1,4 @@
+# Sekat fail dalaman (Git, SQL, sandaran, dokumen) daripada dibuka terus melalui pelayar.
+Options -Indexes
+RedirectMatch 404 "/\.(?!well-known/)"
+RedirectMatch 404 "(?i)\.(sql|zip|rar|7z|gz|bak|log|md|ini|txt|yml|drawio)$"

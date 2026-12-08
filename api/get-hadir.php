@@ -1,5 +1,5 @@
 <?php
-// GET ?tarikh=YYYY-MM-DD        : semua atlet + status kehadiran pada tarikh itu + peratus bulan tersebut.
+// GET ?tarikh=YYYY-MM-DD        : atlet yang ada latihan pada tarikh itu + status kehadiran pada tarikh itu + peratus bulan tersebut.
 // GET ?dari=YYYY-MM-DD&hingga=.. : semua rekod kehadiran dalam julat (untuk laporan).
 require_once __DIR__ . '/_init.php';
 
@@ -8,7 +8,7 @@ perluLogin('admin');
 
 try {
     // Hanya atlet yang telah membayar yuran pendaftaran (bukan "Belum Berdaftar").
-    $atlet = $pdo->query('SELECT a.id, a.nama, a.sesi, ' . SQL_NAMA_PAKEJ . ' AS pakej FROM atlet a ' . SQL_PAKEJ_ATLET
+    $atlet = $pdo->query('SELECT a.id, a.nama, a.sesi, ps.hari, ' . SQL_NAMA_PAKEJ . ' AS pakej FROM atlet a ' . SQL_PAKEJ_ATLET
         . ' WHERE ' . SQL_KATEGORI_ATLET . " <> 'belum' ORDER BY a.nama")->fetchAll();
     foreach ($atlet as &$a) {
         $a['id'] = (int)$a['id'];
@@ -42,6 +42,9 @@ try {
     $stmt = $pdo->prepare('SELECT atlet_id, status FROM kehadiran WHERE tarikh = ?');
     $stmt->execute([$tarikh]);
     $statusHari = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+
+    // Rekod sedia ada tetap dipaparkan walaupun bukan hari latihan, supaya boleh dibetulkan atau dipadam.
+    $atlet = array_values(array_filter($atlet, fn($a) => isset($statusHari[$a['id']]) || adaLatihan($a['hari'], $tarikh)));
 
     $stmt = $pdo->prepare(
         "SELECT atlet_id, SUM(status = 'hadir') AS hadir, COUNT(*) AS jumlah

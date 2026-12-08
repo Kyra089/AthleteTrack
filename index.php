@@ -207,17 +207,25 @@ tbody tr:hover{background:rgba(232,135,30,.045);}
 .bar-col .bar-val{font-size:10.5px;color:var(--tx);font-weight:600;}
 
 /* ── Diverging Bar Chart (Acara vs % Perubahan) ── */
-.bar-chart-diverge{display:flex;gap:14px;padding:4px 4px 0;}
-.bdc-col{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;}
-.bdc-top{height:80px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
-.bdc-mid{width:100%;height:1px;background:var(--border-d);flex-shrink:0;}
-.bdc-bottom{height:80px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;}
-.bdc-bar{width:60%;max-width:34px;border-radius:5px;transition:opacity .15s ease;}
-.bdc-col:hover .bdc-bar{opacity:.85;}
-.bdc-val{font-size:10.5px;font-weight:700;white-space:nowrap;}
-.bdc-top .bdc-val{margin-bottom:4px;}
-.bdc-bottom .bdc-val{margin-top:4px;}
-.bdc-lbl{font-size:10.5px;color:var(--tx3);text-align:center;line-height:1.35;margin-top:8px;}
+/* Cadangan acara (AI) */
+.ca-utama{border-left:6px solid var(--pri);background:var(--pri-l);padding:12px 16px;margin-bottom:12px;}
+.ca-utama.neutral{border-left-color:var(--border-d);background:var(--bg);}
+.ca-utama small{display:block;font-size:12.5px;color:var(--tx2);}
+.ca-utama b{display:block;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:26px;line-height:1.15;text-transform:uppercase;}
+.ca-skrol{overflow-x:auto;}
+.ca-skrol table{min-width:560px;}
+.ca-bar{display:flex;align-items:center;gap:10px;white-space:nowrap;}
+.ca-bar .prog-wrap{flex:1;min-width:80px;}
+.ca-nota{font-size:12.5px;color:var(--tx2);margin-top:10px;}
+.gt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.gt{border:1px solid var(--border);border-radius:4px;padding:10px 10px 4px;min-width:0;break-inside:avoid;}
+.gt-hd{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;}
+.gt svg{display:block;width:100%;height:auto;}
+.gt-kosong{padding:50px 0;text-align:center;font-size:13px;color:var(--tx3);}
+.gt-nota{font-size:12.5px;color:var(--tx2);margin-top:10px;}
+.rp .gt-grid{grid-template-columns:1fr 1fr;gap:10px;}
+.rp td{font-size:11.5px;}
+.rp .gt-nota{font-size:10px;margin-top:8px;}
 
 /* ── Progress Bar ── */
 .prog-wrap{height:6px;background:var(--border);border-radius:6px;overflow:hidden;margin:6px 0;}
@@ -352,19 +360,13 @@ button{transition:background-color .12s ease,border-color .12s ease,color .12s e
 .rp-sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;font-size:11px;}
 .rp-sign .ln{border-top:1px solid #22262C;margin-top:40px;padding-top:4px;}
 .rp-ft{margin-top:22px;padding-top:8px;border-top:1px solid #E4E4E5;display:flex;justify-content:space-between;gap:10px;font-size:9.5px;color:#8A8F97;}
-.rp-cmp{display:grid;grid-template-columns:150px 1fr 80px;gap:8px 12px;align-items:center;font-size:11px;}
-.rp-cmp .lb{font-weight:600;}
-.rp-cmp .bars{display:grid;gap:3px;}
-.rp-cmp .bars span{display:flex;align-items:center;gap:6px;font-size:10px;color:#4E535B;}
-.rp-cmp .bars i{display:block;height:9px;}
-@media (max-width:760px){
+@media screen and (max-width:760px){
   .report-body{padding:8px;}
   .rp{padding:16px 14px;}
   .rp-stats{grid-template-columns:1fr 1fr;}
-  .rp-cmp{grid-template-columns:1fr;}
   .rp table{display:block;overflow-x:auto;}
 }
-@page{size:A4;margin:12mm;}
+@page{size:A4;margin:10mm;}
 @media print{
   body{background:#fff!important;}
   body>*:not(#modal-laporan-preview){display:none!important;}
@@ -372,8 +374,12 @@ button{transition:background-color .12s ease,border-color .12s ease,color .12s e
   .report-modal-card{max-width:none!important;max-height:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;display:block!important;}
   .report-body{background:#fff!important;padding:0!important;overflow:visible!important;}
   .rp{box-shadow:none;max-width:none;padding:0;}
+  .rp-h{margin-top:11px;}
+  .rp-sign{margin-top:16px;}
+  .rp-sign .ln{margin-top:28px;}
+  .rp-ft{margin-top:12px;}
   .rp,.rp *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  .rp tr,.rp-stat,.rp-sign,.rp-ulasan,.rp-cmp>div{break-inside:avoid;}
+  .rp tr,.rp-stat,.rp-sign,.rp-ulasan{break-inside:avoid;}
   .rp thead{display:table-header-group;}
   .no-print{display:none!important;}
 }
@@ -489,7 +495,7 @@ th{font-size:11.5px;}
 .metric-note{font-size:13px;}
 .step-lbl{font-size:12.5px;}
 .info-label{font-size:12.5px;}
-.bar-col .bar-lbl,.bdc-lbl{font-size:12px;}
+.bar-col .bar-lbl{font-size:12px;}
 .sidebar-user span{font-size:12.5px;}
 .toast,#toast{font-size:14px;}
 .badge{white-space:nowrap;}
@@ -523,11 +529,11 @@ td:last-child{white-space:nowrap;}
 .lencana.dapat:hover{transform:translateY(-3px);}
 .lencana.kunci{opacity:.5;}
 .lencana.kunci .ik{background:var(--border-d);}
-@media (max-width:760px){.lencana-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media screen and (max-width:760px){.lencana-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
 /* ── Skrin kecil (telefon) ── */
 .nav-togol{display:none;}
-@media (max-width:760px){
+@media screen and (max-width:760px){
   .topbar{padding:0 14px;gap:10px;}
   .nav-togol{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:4px;background:var(--ink);color:#fff;cursor:pointer;flex-shrink:0;}
   .topbar .logo{flex:1;}
@@ -549,8 +555,48 @@ td:last-child{white-space:nowrap;}
   .metric{min-width:0;padding:14px 14px 14px 16px;}
   .metric-val{font-size:30px;}
   .card,.content>div{min-width:0;}
-  .bar-chart,.bar-chart-diverge{overflow-x:auto;gap:6px;}
+  .bar-chart{overflow-x:auto;gap:6px;}
+  .gt-grid,.rp .gt-grid{grid-template-columns:1fr;}
   .bar-col{min-width:34px;}
+}
+/* ── Animasi ringan: gerakan masuk sahaja, rupa akhir tidak berubah. Dimatikan semasa mencetak dan bagi pengguna "reduced motion". ── */
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes an-naik{from{opacity:0;transform:translateY(14px);}}
+  @keyframes an-pudar{from{opacity:0;}}
+  @keyframes an-timbul{from{opacity:0;transform:translateY(16px) scale(.97);}}
+  @keyframes an-bar{from{clip-path:inset(100% 0 0 0);}to{clip-path:inset(0);}}
+  @keyframes an-podium{from{opacity:0;transform:translateY(90px);}}
+  @keyframes an-lebar{from{width:0;}}
+  @keyframes an-garis{from{stroke-dasharray:600;stroke-dashoffset:600;}to{stroke-dasharray:600;stroke-dashoffset:0;}}
+  /* Halaman: tajuk dahulu, kemudian kandungan */
+  .content>*{animation:an-naik .4s ease-out .06s backwards;}
+  .content>.pg-hd,.content>.pg-title:first-child{animation:an-pudar .3s ease-out backwards;}
+  .metrics>*,.lencana-grid>*,#landing-pakej>*{animation:an-naik .4s ease-out backwards;}
+  .metrics>:nth-child(2),.lencana-grid>:nth-child(2),#landing-pakej>:nth-child(2){animation-delay:.08s;}
+  .metrics>:nth-child(3),.lencana-grid>:nth-child(3),#landing-pakej>:nth-child(3){animation-delay:.16s;}
+  .metrics>:nth-child(4),.lencana-grid>:nth-child(4),#landing-pakej>:nth-child(4){animation-delay:.24s;}
+  .lencana-grid>:nth-child(5),#landing-pakej>:nth-child(5){animation-delay:.32s;}
+  #landing-pakej>:nth-child(6){animation-delay:.4s;}
+  .hero-content>*{animation:an-naik .5s ease-out backwards;}
+  .hero-content>:nth-child(2){animation-delay:.1s;}
+  .hero-content>:nth-child(3){animation-delay:.2s;}
+  .hero-content>:nth-child(4){animation-delay:.3s;}
+  .auth-form>*{animation:an-naik .4s ease-out backwards;}
+  .auth-panel>*{animation:an-naik .5s ease-out .12s backwards;}
+  /* Tetingkap */
+  .modal-bg.open{animation:an-pudar .18s ease-out;}
+  .modal-bg.open>*{animation:an-timbul .24s ease-out;}
+  /* Data: bar, podium, peratus dan graf garis */
+  .bar-col .bar{animation:an-bar .6s cubic-bezier(.2,.8,.3,1) .15s backwards;}
+  .prog{animation:an-lebar .7s ease-out;}
+  .podium .pod{animation:an-podium .5s cubic-bezier(.2,.9,.3,1.1) backwards;}
+  .podium .p2{animation-delay:.12s;}
+  .podium .p1{animation-delay:.28s;}
+  .gt polyline{animation:an-garis .9s ease-out;}
+  .gt circle,.gt circle+text{animation:an-pudar .4s ease-out .45s backwards;}
+  /* Butang */
+  .btn,.hero-btn-pri,.hero-btn-sec{transition:transform .12s ease,background .12s ease,border-color .12s ease;}
+  .btn:active,.hero-btn-pri:active,.hero-btn-sec:active,.ic-btn:active,.tick2:active{transform:scale(.95);}
 }
 </style>
 </head>
@@ -858,7 +904,7 @@ td:last-child{white-space:nowrap;}
           <div class="card kad-prestasi">
             <div class="kp-kepala"><small id="dash-kp-bulan">KAD PRESTASI</small><b id="dash-kp-nama">-</b><span id="dash-kp-pakej">-</span></div>
             <table>
-              <thead><tr><th>Acara</th><th style="text-align:right;">Bacaan</th><th>Perubahan</th></tr></thead>
+              <thead><tr><th>Acara</th><th style="text-align:right;">Bacaan</th><th>Berbanding purata 3 bulan</th></tr></thead>
               <tbody id="dash-prestasi-tbody">
                 <tr><td colspan="3" style="text-align:center;color:var(--tx3);">Memuatkan...</td></tr>
               </tbody>
@@ -1137,13 +1183,17 @@ td:last-child{white-space:nowrap;}
           </div>
           <div class="tbl-wrap" style="margin-bottom:16px;">
             <table>
-              <thead><tr><th>Acara</th><th style="text-align:center;">Bulan Lepas<br><span class="prestasi-bln-lepas" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Bulan Ini<br><span class="prestasi-bln-ini" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Perubahan</th><th>Tindakan</th></tr></thead>
+              <thead><tr><th>Acara</th><th style="text-align:center;">Purata 3 Bulan Sebelum<br><span class="prestasi-bln-lepas" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Bulan Ini<br><span class="prestasi-bln-ini" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Perubahan</th><th>Tindakan</th></tr></thead>
               <tbody id="prestasi-individu-tbody"></tbody>
             </table>
           </div>
           <div class="card card-body">
-            <div class="card-title" id="prestasi-graf-title">Graf Prestasi — Perubahan Semua Acara</div>
-            <div class="bar-chart-diverge" id="prestasi-bar-chart"></div>
+            <div class="card-title" id="prestasi-graf-title">Graf Prestasi</div>
+            <div id="prestasi-bar-chart"></div>
+          </div>
+          <div class="card card-body" style="margin-top:16px;">
+            <div class="card-title">Cadangan Acara (AI)</div>
+            <div id="prestasi-cadangan"></div>
           </div>
         </div>
         <div id="prestasi-view-keseluruhan" style="display:none;">
@@ -1155,7 +1205,7 @@ td:last-child{white-space:nowrap;}
           <div class="podium" id="prestasi-podium" hidden></div>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>#</th><th>Nama Atlet</th><th>Pakej</th><th style="text-align:center;">Bulan Lepas<br><span class="prestasi-bln-lepas" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Bulan Ini<br><span class="prestasi-bln-ini" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Perubahan</th></tr></thead>
+              <thead><tr><th>#</th><th>Nama Atlet</th><th>Pakej</th><th style="text-align:center;">Purata 3 Bulan Sebelum<br><span class="prestasi-bln-lepas" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Bulan Ini<br><span class="prestasi-bln-ini" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Perubahan</th></tr></thead>
               <tbody id="prestasi-keseluruhan-tbody"></tbody>
             </table>
           </div>
@@ -1202,9 +1252,9 @@ td:last-child{white-space:nowrap;}
             <div class="gap-row" style="margin-bottom:14px;flex-wrap:wrap;">
               <select class="inp" id="laporan-pakej-individu" onchange="onLaporanPakejIndividuChange()" style="width:170px;"><option>Semua Pakej</option><option>Pakej Hari Sabtu</option><option>Pakej Hari Biasa</option><option>Pakej Lompat Tinggi</option><option>Pakej Latihan Lontaran</option><option>Pakej Larian Jarak Jauh (Dewasa)</option><option>Pakej Larian Jarak Jauh (9-18 Tahun)</option></select>
               <select class="inp" id="laporan-athlete" onchange="updateLaporanIndividu()" style="width:180px;"></select>
-              <select class="inp" id="laporan-bulan-individu" onchange="setLaporanBulanIndividu()" style="width:140px;"><option value="custom">Julat Tersuai</option></select>
-              <input class="inp" type="date" id="laporan-dari" value="" onchange="setLaporanCustomIndividu()" style="width:150px;">
-              <input class="inp" type="date" id="laporan-hingga" value="" onchange="setLaporanCustomIndividu()" style="width:150px;">
+              <select class="inp" id="laporan-bulan-individu" onchange="setLaporanBulanIndividu()" style="width:170px;"></select>
+              <input type="hidden" id="laporan-dari" value="">
+              <input type="hidden" id="laporan-hingga" value="">
               <button class="btn btn-primary btn-sm" onclick="openReportHadirIndividu()">Jana Laporan</button>
             </div>
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;" id="laporan-individu-stats"></div>
@@ -1218,9 +1268,9 @@ td:last-child{white-space:nowrap;}
           <div id="laporan-view-keseluruhan" style="display:none;">
             <div class="gap-row" style="margin-bottom:14px;flex-wrap:wrap;">
               <select class="inp" id="laporan-pakej-filter" onchange="updateLaporanKeseluruhan()" style="width:170px;"><option>Semua Pakej</option><option>Pakej Hari Sabtu</option><option>Pakej Hari Biasa</option><option>Pakej Lompat Tinggi</option><option>Pakej Latihan Lontaran</option><option>Pakej Larian Jarak Jauh (Dewasa)</option><option>Pakej Larian Jarak Jauh (9-18 Tahun)</option></select>
-              <select class="inp" id="laporan-bulan-keseluruhan" onchange="setLaporanBulanKeseluruhan()" style="width:140px;"><option value="custom">Julat Tersuai</option></select>
-              <input class="inp" type="date" id="laporan-k-dari" value="" onchange="setLaporanCustomKeseluruhan()" style="width:150px;">
-              <input class="inp" type="date" id="laporan-k-hingga" value="" onchange="setLaporanCustomKeseluruhan()" style="width:150px;">
+              <select class="inp" id="laporan-bulan-keseluruhan" onchange="setLaporanBulanKeseluruhan()" style="width:170px;"></select>
+              <input type="hidden" id="laporan-k-dari" value="">
+              <input type="hidden" id="laporan-k-hingga" value="">
               <button class="btn btn-primary btn-sm" onclick="openReportHadirKeseluruhan()">Jana Laporan</button>
             </div>
             <div class="tbl-wrap">
@@ -1700,7 +1750,12 @@ async function muatPakejDaftar(){
   try{
     var senarai=await muatPakejSenarai();
     var sel=document.getElementById('daftarPakej');
-    var ada=Array.from(sel.options).map(function(o){return 'Pakej '+o.value;});
+    // Buang pakej yang telah dipadam dan betulkan harga yang telah ditukar oleh admin.
+    Array.from(sel.options).slice(1).forEach(function(o){
+      var p=senarai.find(function(x){return x.nama_pakej==='Pakej '+o.value||x.nama_pakej===o.value;});
+      if(p)o.textContent=o.textContent.replace(/RM[\d,.]+\/bln$/,rm0(p.harga)+'/bln');else o.remove();
+    });
+    var ada=Array.from(sel.options).map(function(o){return o.value.indexOf('Pakej ')===0?o.value:'Pakej '+o.value;});
     senarai.forEach(function(p){
       if(ada.indexOf(p.nama_pakej)<0){
         sel.add(new Option(p.nama_pakej+' ('+(p.sukan||'')+', '+(p.hari||'')+') — '+rm0(p.harga)+'/bln',p.nama_pakej));
@@ -2282,7 +2337,7 @@ async function loadHadir(){
         '<div class="prog-wrap" style="width:80px;margin:0 auto;"><div class="prog '+kelas+'" style="width:'+(pct||0)+'%;"></div></div></td>'+
         '<td style="text-align:center;" class="st-cell">'+hadirBadge(a.status)+'</td>'+
         '<td><button class="ic-btn" style="color:var(--pri-d)" onclick="bukaKemaskiniHadir('+i+')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button><button class="ic-btn" style="color:var(--rd)" onclick="padamHadir('+i+')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>';
-    }).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--tx3);padding:24px;">Tiada atlet berdaftar.</td></tr>';
+    }).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--tx3);padding:24px;">Tiada atlet yang ada latihan pada tarikh ini.</td></tr>';
     filterHadir();
   }catch(error){
     tbody.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;">Data gagal dimuatkan. Sila cuba lagi.</td></tr>';
@@ -2346,15 +2401,15 @@ function computeHadirStats(athlete,dari,hingga){
 }
 function pctColor(pct){return pct==null?'var(--tx3)':pct>=80?'var(--gn)':pct>=60?'var(--am)':'var(--rd)';}
 var LAPORAN_BULAN_RANGE={};
-// Pilihan bulan laporan: bulan semasa (hingga hari ini) dan dua bulan sebelumnya.
+// Pilihan bulan laporan: bulan semasa (hingga hari ini) dan 11 bulan sebelumnya.
 function sediaBulanLaporan(){
   LAPORAN_BULAN_RANGE={};
-  for(var o=0;o>=-2;o--){
+  for(var o=0;o>=-11;o--){
     var kod=bulanSemasaKod(o),p=kod.split('-');
     var akhir=new Date(+p[0],+p[1],0).getDate();
     LAPORAN_BULAN_RANGE[namaBulanKod(kod)]=[kod+'-01',o===0?tarikhHariIni():kod+'-'+String(akhir).padStart(2,'0')];
   }
-  var opts=Object.keys(LAPORAN_BULAN_RANGE).map(function(b){return '<option>'+b+'</option>';}).join('')+'<option value="custom">Julat Tersuai</option>';
+  var opts=Object.keys(LAPORAN_BULAN_RANGE).map(function(b){return '<option>'+b+'</option>';}).join('');
   [['laporan-bulan-individu','laporan-dari','laporan-hingga'],['laporan-bulan-keseluruhan','laporan-k-dari','laporan-k-hingga']].forEach(function(x){
     var sel=document.getElementById(x[0]);
     if(sel.options.length>1)return; // sudah disediakan
@@ -2380,26 +2435,16 @@ async function segarLaporan(){
 }
 function setLaporanBulanIndividu(){
   var b=document.getElementById('laporan-bulan-individu').value;
-  if(b==='custom')return;
   var r=LAPORAN_BULAN_RANGE[b];
   document.getElementById('laporan-dari').value=r[0];
   document.getElementById('laporan-hingga').value=r[1];
   segarLaporan();
 }
-function setLaporanCustomIndividu(){
-  document.getElementById('laporan-bulan-individu').value='custom';
-  segarLaporan();
-}
 function setLaporanBulanKeseluruhan(){
   var b=document.getElementById('laporan-bulan-keseluruhan').value;
-  if(b==='custom')return;
   var r=LAPORAN_BULAN_RANGE[b];
   document.getElementById('laporan-k-dari').value=r[0];
   document.getElementById('laporan-k-hingga').value=r[1];
-  segarLaporan();
-}
-function setLaporanCustomKeseluruhan(){
-  document.getElementById('laporan-bulan-keseluruhan').value='custom';
   segarLaporan();
 }
 function onLaporanPakejIndividuChange(){
@@ -2503,18 +2548,12 @@ function openReportPrestasi(){
     return {acara:acara,d:d,dp:2,pc:pc};
   }).filter(Boolean);
   if(!baris.length){toast('Atlet ini belum mempunyai rekod prestasi.');return;}
-  var bl=PRESTASI_BULAN.lepas.nama,bi=PRESTASI_BULAN.ini.nama;
+  var bl=julatBulanPrestasi(),bi=PRESTASI_BULAN.ini.nama;
   var purata=bilPct?jumlahPct/bilPct:null;
   var stats='<div class="rp-stats">'+rpStat('Acara Dinilai',baris.length)+rpStat('Meningkat',naik,'#1E9E5A')+rpStat('Menurun',turun,'#E0352B')+
     rpStat('Purata Perubahan',purata==null?'–':(purata>=0?'+':'')+purata.toFixed(1)+'%',purata==null?null:purata>=0?'#1E9E5A':'#E0352B')+'</div>';
-  // Graf perbandingan: bar kelabu = bulan lepas, bar oren = bulan ini.
-  var graf='<div class="rp-cmp">'+baris.map(function(r){
-    var mx=Math.max(r.d.lepas||0,r.d.ini||0)||1;
-    var bar=function(v,w){return '<span><i style="width:'+(v==null?0:Math.max(4,v/mx*80))+'%;background:'+w+'"></i>'+(v==null?'–':Number(v).toFixed(r.dp))+'</span>';};
-    return '<div class="lb">'+esc(r.acara)+'</div><div class="bars">'+bar(r.d.lepas,'#B9BCC1')+bar(r.d.ini,'#FF5A1F')+'</div><div class="c">'+(r.d.ini==null?'–':prestasiChangeHtml(r.acara,r.d.lepas,r.d.ini))+'</div>';
-  }).join('')+'</div>'+
-    '<div class="rp-legend"><span><span style="color:#B9BCC1">&#9632;</span> '+esc(bl)+'</span><span><span style="color:#FF5A1F">&#9632;</span> '+esc(bi)+'</span><span>Larian: masa lebih rendah = lebih baik. Lompat &amp; lontar: jarak lebih jauh = lebih baik.</span></div>';
-  var jadual='<table><thead><tr><th>Acara</th><th class="c">'+esc(bl)+'</th><th class="c">'+esc(bi)+'</th><th class="c">Perubahan</th><th class="c">Status</th></tr></thead><tbody>'+
+  var graf=grafGarisHtml(athlete,true);
+  var jadual='<table><thead><tr><th>Acara</th><th class="c">Purata '+esc(bl)+'</th><th class="c">'+esc(bi)+'</th><th class="c">Perubahan</th><th class="c">Status</th></tr></thead><tbody>'+
     baris.map(function(r){
       var st=r.d.ini==null?'<span class="tag t-am">Belum Dinilai</span>':r.pc==null?'<span class="tag t-gr">Rekod Pertama</span>':Math.abs(r.pc)<0.05?'<span class="tag t-gr">Kekal</span>':r.pc>0?'<span class="tag t-gn">Meningkat</span>':'<span class="tag t-rd">Menurun</span>';
       return '<tr><td><b>'+esc(r.acara)+'</b></td><td class="c">'+(r.d.lepas!=null?Number(r.d.lepas).toFixed(r.dp):'–')+'</td><td class="c"><b>'+(r.d.ini!=null?Number(r.d.ini).toFixed(r.dp):'–')+'</b></td><td class="c">'+(r.d.ini==null?'–':prestasiChangeHtml(r.acara,r.d.lepas,r.d.ini))+'</td><td class="c">'+st+'</td></tr>';
@@ -2527,9 +2566,9 @@ function openReportPrestasi(){
     :turun===0?'Prestasi atlet kekal dalam acara yang dinilai.'
     :'Prestasi atlet <b>menurun</b> dalam acara yang dinilai. Jurulatih disarankan menilai semula program latihan atlet.';
   var pk=PRESTASI_PAKEJ[athlete]||'-';
-  var info=[['Nama Atlet',esc(PRESTASI_NAMA[athlete])],['Pakej',esc(pk)],['Hari Latihan',esc(hariPakej(pk))],['Tempoh Perbandingan',esc(bl)+' &rarr; '+esc(bi)]];
-  showReportPreview('Graf Prestasi Atlet','Graf perbandingan pencapaian bulanan bagi setiap acara',
-    '<div class="rp-h">Ringkasan</div>'+stats+'<div class="rp-h">Graf Perbandingan</div>'+graf+'<div class="rp-h">Butiran Pencapaian</div>'+jadual+
+  var info=[['Nama Atlet',esc(PRESTASI_NAMA[athlete])],['Pakej',esc(pk)],['Hari Latihan',esc(hariPakej(pk))],['Perbandingan',esc(bi)+' dengan purata '+esc(bl)]];
+  showReportPreview('Graf Prestasi Atlet','Pencapaian bulan ini berbanding purata 3 bulan sebelum',
+    '<div class="rp-h">Ringkasan</div>'+stats+'<div class="rp-h">Graf Bulanan</div>'+graf+'<div class="rp-h">Butiran Pencapaian</div>'+jadual+
     '<div class="rp-ulasan"><b>Ulasan:</b>'+ulasan+'</div>',info);
 }
 function openReportHadirIndividu(){
@@ -2691,25 +2730,38 @@ function lihatBukti(id){window.open('api/lihat-bukti.php?id='+encodeURIComponent
 /* ── Prestasi (admin) ── */
 var PRESTASI_ACARA=['Larian 100m (saat)','Lompat Jauh (m)','Lompat Tinggi (m)','Lontar Peluru (m)'];
 var PRESTASI_LOWER_BETTER={'Larian 100m (saat)':true,'Lompat Jauh (m)':false,'Lompat Tinggi (m)':false,'Lontar Peluru (m)':false};
-var PRESTASI_DP={'Larian 100m (saat)':1,'Lompat Jauh (m)':1,'Lompat Tinggi (m)':2,'Lontar Peluru (m)':1};
+var PRESTASI_DP={'Larian 100m (saat)':2,'Lompat Jauh (m)':2,'Lompat Tinggi (m)':2,'Lontar Peluru (m)':2};
 var PRESTASI_PAKEJ={};  // id atlet -> pakej
 var PRESTASI_NAMA={};   // id atlet -> nama
-var PRESTASI_DATA={};   // id atlet -> acara -> {lepas, ini, idLepas, idIni}
-var PRESTASI_BULAN={ini:{kod:bulanSemasaKod(0),nama:namaBulanKod(bulanSemasaKod(0))},lepas:{kod:bulanSemasaKod(-1),nama:namaBulanKod(bulanSemasaKod(-1))}};
-function dataPrestasi(athlete,acara){return (PRESTASI_DATA[athlete]&&PRESTASI_DATA[athlete][acara])||{lepas:null,ini:null};}
+var PRESTASI_DATA={};   // id atlet -> acara -> {ini, lepas (purata 3 bulan sebelum), bulan:{kod:{v,id}}}
+var PRESTASI_BULAN={ini:{kod:bulanSemasaKod(0),nama:namaBulanKod(bulanSemasaKod(0))},sebelum:[-3,-2,-1].map(function(n){var k=bulanSemasaKod(n);return {kod:k,nama:namaBulanKod(k)};})};
+// Julat 3 bulan sebelum, cth. "Sep – Nov 2026" (tahun ditulis dua kali jika berlainan).
+function julatBulanPrestasi(){
+  var b=PRESTASI_BULAN.sebelum,a=b[0].nama.split(' '),z=b[b.length-1].nama.split(' ');
+  return a[0].slice(0,3)+(a[1]===z[1]?'':' '+a[1])+' – '+z[0].slice(0,3)+' '+z[1];
+}
+function dataPrestasi(athlete,acara){return (PRESTASI_DATA[athlete]&&PRESTASI_DATA[athlete][acara])||{lepas:null,ini:null,bulan:{}};}
+// Rekod terbaharu atlet bagi satu acara (untuk kemaskini / padam).
+function rekodTerbaharu(d){var k=Object.keys(d.bulan).sort().pop();return k?{kod:k,v:d.bulan[k].v,id:d.bulan[k].id}:null;}
 async function loadPrestasi(){
   try{
     if(!PAKEJ_SENARAI)muatPakejSenarai().catch(function(){});
     var d=(await api('api/prestasi.php')).data;
-    PRESTASI_BULAN={ini:d.bulan_ini,lepas:d.bulan_lepas};
+    PRESTASI_BULAN={ini:d.bulan_ini,sebelum:d.bulan_sebelum};
     PRESTASI_PAKEJ={};PRESTASI_NAMA={};PRESTASI_DATA={};
     d.atlet.forEach(function(a){PRESTASI_PAKEJ[a.id]=a.pakej;PRESTASI_NAMA[a.id]=a.nama;PRESTASI_DATA[a.id]={};});
     d.rekod.forEach(function(r){
       if(!PRESTASI_DATA[r.atlet_id])return;
-      var x=PRESTASI_DATA[r.atlet_id][r.acara]||(PRESTASI_DATA[r.atlet_id][r.acara]={lepas:null,ini:null});
-      if(r.bulan===d.bulan_ini.kod){x.ini=r.markah;x.idIni=r.id;}else{x.lepas=r.markah;x.idLepas=r.id;}
+      var x=PRESTASI_DATA[r.atlet_id][r.acara]||(PRESTASI_DATA[r.atlet_id][r.acara]={lepas:null,ini:null,bulan:{}});
+      x.bulan[r.bulan]={v:r.markah,id:r.id};
     });
-    document.querySelectorAll('.prestasi-bln-lepas').forEach(function(e){e.textContent='('+d.bulan_lepas.nama+')';});
+    Object.keys(PRESTASI_DATA).forEach(function(a){Object.keys(PRESTASI_DATA[a]).forEach(function(acara){
+      var x=PRESTASI_DATA[a][acara],ini=x.bulan[d.bulan_ini.kod];
+      var lama=d.bulan_sebelum.filter(function(b){return x.bulan[b.kod];}).map(function(b){return x.bulan[b.kod].v;});
+      x.ini=ini?ini.v:null;
+      x.lepas=lama.length?lama.reduce(function(t,v){return t+v;},0)/lama.length:null;
+    });});
+    document.querySelectorAll('.prestasi-bln-lepas').forEach(function(e){e.textContent='('+julatBulanPrestasi()+')';});
     document.querySelectorAll('.prestasi-bln-ini').forEach(function(e){e.textContent='('+d.bulan_ini.nama+')';});
     document.getElementById('prestasi-top3-note').textContent='Menunjukkan 3 atlet terbaik bulan ini ('+d.bulan_ini.nama+')';
     var sel=document.getElementById('prestasi-athlete');
@@ -2722,7 +2774,7 @@ async function loadPrestasi(){
 }
 function prestasiActionBtns(acara){return '<td><button class="ic-btn" style="color:var(--pri-d)" onclick="bukaKemaskiniPrestasi(\''+acara+'\')">&#9998;</button><button class="ic-btn" style="color:var(--rd)" onclick="padamPrestasi(\''+acara+'\')">&#128465;</button></td>';}
 function prestasiChangeHtml(acara,lepas,ini){
-  if(lepas==null||ini==null)return '<span style="color:var(--tx3);font-weight:500;">Rekod pertama</span>';
+  if(lepas==null||ini==null)return '<span style="color:var(--tx3);font-weight:500;">'+(ini!=null?'Rekod pertama':lepas!=null?'Belum dinilai':'Tiada rekod')+'</span>';
   var lowerBetter=PRESTASI_LOWER_BETTER[acara];
   var pct=lowerBetter?((lepas-ini)/lepas*100):((ini-lepas)/lepas*100);
   if(Math.abs(pct)<0.05)return '<span style="color:var(--tx3);font-weight:700;">&ndash; 0.0%</span>';
@@ -2758,35 +2810,66 @@ function prestasiPctVal(acara,lepas,ini){
   var lowerBetter=PRESTASI_LOWER_BETTER[acara];
   return lowerBetter?((lepas-ini)/lepas*100):((ini-lepas)/lepas*100);
 }
+// Graf garis satu acara: bacaan setiap bulan; garis putus-putus = purata 3 bulan sebelum.
+// Paksi larian diterbalikkan supaya garis naik sentiasa bermaksud prestasi lebih baik.
+function grafGarisAcara(athlete,acara,laporan){
+  var d=dataPrestasi(athlete,acara),bulan=PRESTASI_BULAN.sebelum.concat([PRESTASI_BULAN.ini]);
+  var hd='<div class="gt-hd"><span>'+esc(acara)+'</span><span>'+prestasiChangeHtml(acara,d.lepas,d.ini)+'</span></div>';
+  var titik=bulan.map(function(b,i){return d.bulan[b.kod]?{i:i,v:d.bulan[b.kod].v}:null;}).filter(Boolean);
+  if(!titik.length)return '<div class="gt">'+hd+'<div class="gt-kosong">Tiada rekod</div></div>';
+  var nilai=titik.map(function(t){return t.v;}),min=Math.min.apply(null,nilai),max=Math.max.apply(null,nilai);
+  // Julat paksi sekurang-kurangnya 5% supaya perubahan kecil tidak nampak keterlaluan.
+  var tengah=(min+max)/2,julat=Math.max(max-min,tengah*0.05);
+  // Saiz lukisan: lebar dan rendah untuk laporan supaya muat satu halaman A4.
+  var w=laporan?340:260,h=laporan?94:130,asas=h-22,x=function(i){return 28+i*(w-56)/3;};
+  var y=function(v){var n=(v-tengah)/julat;return (laporan?46:66)+(PRESTASI_LOWER_BETTER[acara]?n:-n)*(laporan?34:56);};
+  var svg='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Graf '+esc(acara)+'"><line x1="10" y1="'+asas+'" x2="'+(w-10)+'" y2="'+asas+'" stroke="#CFCFD1"/>';
+  if(d.lepas!=null)svg+='<line x1="10" y1="'+y(d.lepas).toFixed(1)+'" x2="'+(w-10)+'" y2="'+y(d.lepas).toFixed(1)+'" stroke="#8A8F97" stroke-dasharray="4 4"/>';
+  svg+='<polyline fill="none" stroke="#2B3038" stroke-width="2.5" stroke-linejoin="round" points="'+titik.map(function(t){return x(t.i)+','+y(t.v).toFixed(1);}).join(' ')+'"/>';
+  titik.forEach(function(t){
+    var ini=t.i===bulan.length-1;
+    svg+='<circle cx="'+x(t.i)+'" cy="'+y(t.v).toFixed(1)+'" r="'+(ini?6:4)+'" fill="'+(ini?'#FF5A1F':'#2B3038')+'"/>'+
+      '<text x="'+x(t.i)+'" y="'+(y(t.v)-11).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+(ini?'#D9440F':'#22262C')+'" stroke="#fff" stroke-width="3" paint-order="stroke">'+t.v.toFixed(2)+'</text>';
+  });
+  bulan.forEach(function(b,i){svg+='<text x="'+x(i)+'" y="'+(h-6)+'" text-anchor="middle" font-size="12" fill="#4E535B">'+b.nama.slice(0,3)+'</text>';});
+  return '<div class="gt">'+hd+svg+'</svg></div>';
+}
+function grafGarisHtml(athlete,laporan){
+  return '<div class="gt-grid">'+PRESTASI_ACARA.map(function(a){return grafGarisAcara(athlete,a,laporan);}).join('')+'</div>'+
+    '<div class="gt-nota">Garis naik = prestasi lebih baik. Garis putus-putus = purata 3 bulan sebelum ('+julatBulanPrestasi()+').</div>';
+}
 function renderPrestasiGraf(){
   var athlete=document.getElementById('prestasi-athlete').value;
-  if(!athlete){
-    document.getElementById('prestasi-bar-chart').innerHTML='';
-    document.getElementById('prestasi-graf-title').textContent='Graf Prestasi — Perubahan Semua Acara';
-    return;
-  }
-  var results=PRESTASI_ACARA.map(function(acara){
-    var d=dataPrestasi(athlete,acara);
-    return {acara:acara,pct:prestasiPctVal(acara,d.lepas,d.ini)};
-  });
-  var maxAbs=results.reduce(function(m,r){return r.pct!=null?Math.max(m,Math.abs(r.pct)):m;},1);
-  document.getElementById('prestasi-bar-chart').innerHTML=results.map(function(r){
-    var lbl=r.acara.replace(' (','<br>(');
-    if(r.pct==null){
-      return '<div class="bdc-col"><div class="bdc-top"></div><div class="bdc-mid"></div><div class="bdc-bottom"><span class="bdc-val" style="color:var(--tx3);">Tiada rekod</span></div><div class="bdc-lbl">'+lbl+'</div></div>';
-    }
-    var h=Math.max(4,Math.round((Math.abs(r.pct)/maxAbs)*72));
-    var color=r.pct>=0?'var(--gn)':'var(--rd)';
-    var sign=r.pct>=0?'+':'';
-    var valSpan='<span class="bdc-val" style="color:'+color+';">'+sign+r.pct.toFixed(1)+'%</span>';
-    var barDiv='<div class="bdc-bar" style="height:'+h+'px;background:'+color+';"></div>';
-    var top=r.pct>=0?(valSpan+barDiv):'';
-    var bottom=r.pct<0?(barDiv+valSpan):'';
-    return '<div class="bdc-col"><div class="bdc-top">'+top+'</div><div class="bdc-mid"></div><div class="bdc-bottom">'+bottom+'</div><div class="bdc-lbl">'+lbl+'</div></div>';
-  }).join('');
-  document.getElementById('prestasi-graf-title').textContent='Graf Prestasi — Perubahan Semua Acara · '+PRESTASI_NAMA[athlete];
+  document.getElementById('prestasi-bar-chart').innerHTML=athlete?grafGarisHtml(athlete):'';
+  document.getElementById('prestasi-graf-title').textContent='Graf Prestasi'+(athlete?' · '+PRESTASI_NAMA[athlete]:'');
 }
-function updatePrestasiIndividu(){renderPrestasiIndividuTbl();renderPrestasiGraf();}
+function updatePrestasiIndividu(){renderPrestasiIndividuTbl();renderPrestasiGraf();muatCadanganAcara();}
+// Cadangan acara (AI): dikira oleh api/cadangan-acara.php. Jika gagal, bahagian prestasi lain tidak terjejas.
+async function muatCadanganAcara(){
+  var el=document.getElementById('prestasi-cadangan'),athlete=document.getElementById('prestasi-athlete').value;
+  if(!athlete){el.innerHTML='';return;}
+  var html;
+  try{html=cadanganAcaraHtml((await api('api/cadangan-acara.php?atlet_id='+encodeURIComponent(athlete))).data);}
+  catch(error){console.error(error);html='<div class="ca-nota">Cadangan acara tidak dapat dipaparkan sekarang.</div>';}
+  // Abaikan jawapan lama jika admin sudah memilih atlet lain.
+  if(document.getElementById('prestasi-athlete').value===athlete)el.innerHTML=html;
+}
+function cadanganAcaraHtml(d){
+  if(!d.cukup_data)return '<div class="ca-utama neutral"><b>Belum cukup data</b><small>Atlet perlu mempunyai rekod sekurang-kurangnya 2 acara dalam 4 bulan terkini, dan kelab perlu sekurang-kurangnya 10 atlet lain bagi setiap acara.</small></div>';
+  var t=d.acara[0],nama=function(a){return esc(a.split(' (')[0]);};
+  var utama=d.cadangan
+    ?'<div class="ca-utama"><small>Acara dicadangkan</small><b>'+nama(d.cadangan)+'</b><small>Bacaan '+t.beza.toFixed(1)+'% lebih baik daripada jangkaan umur '+d.umur+' tahun, mengatasi '+t.diatasi+' daripada '+t.jumlah+' atlet lain selepas umur diambil kira.</small></div>'
+    :'<div class="ca-utama neutral"><b>Tiada acara menonjol</b><small>Acara terkuat setakat ini ialah <strong>'+nama(t.acara)+'</strong>, tetapi belum cukup menonjol untuk dicadangkan. Teruskan latihan umum dan semak semula bulan depan.</small></div>';
+  var baris=d.acara.map(function(a){
+    var u=a.acara.indexOf('(saat)')>-1?' s':' m';
+    var warna=Math.abs(a.beza)<0.05?'var(--tx2)':a.beza>0?'var(--gn)':'var(--rd)';
+    return '<tr><td style="font-weight:'+(a.acara===d.cadangan?700:500)+';">'+nama(a.acara)+'</td><td style="text-align:center;">'+a.bacaan.toFixed(2)+u+'</td><td style="text-align:center;">'+a.jangkaan.toFixed(2)+u+'</td>'+
+      '<td style="text-align:center;font-weight:700;color:'+warna+';">'+(a.beza>0?'+':'')+a.beza.toFixed(1)+'%</td>'+
+      '<td><div class="ca-bar"><div class="prog-wrap"><div class="prog" style="width:'+a.peratus+'%;background:'+(a.acara===d.cadangan?'var(--pri)':'var(--tx3)')+';"></div></div>'+a.diatasi+' / '+a.jumlah+'</div></td></tr>';
+  }).join('');
+  return utama+'<div class="ca-skrol"><table><thead><tr><th>Acara</th><th style="text-align:center;">Purata Atlet</th><th style="text-align:center;">Jangkaan Umur</th><th style="text-align:center;">Beza</th><th>Atlet Diatasi</th></tr></thead><tbody>'+baris+'</tbody></table></div>'+
+    '<div class="ca-nota">'+(d.sebaya<5?'<strong>Keyakinan rendah:</strong> hanya '+d.sebaya+' atlet lain yang hampir sebaya. ':'')+'Purata atlet = bulan ini dan 3 bulan sebelum. Cadangan sahaja, keputusan akhir oleh jurulatih.</div>';
+}
 function updatePrestasiKeseluruhan(){
   var acara=document.getElementById('prestasi-acara-filter').value;
   var dp=PRESTASI_DP[acara],lowerBetter=PRESTASI_LOWER_BETTER[acara];
@@ -2829,27 +2912,27 @@ var PRESTASI_EDIT_ID=null;
 function bukaKemaskiniPrestasi(acara){
   var athlete=document.getElementById('prestasi-athlete').value;
   var d=dataPrestasi(athlete,acara);
-  var guna=d.idIni?'ini':(d.idLepas?'lepas':null);
+  var guna=rekodTerbaharu(d);
   if(!guna){
     // Tiada rekod lagi: buka borang tambah dengan acara ini dipilih.
     openModal('modal-tambah-prestasi');
     document.getElementById('m-prestasi-acara').value=acara;
     return;
   }
-  PRESTASI_EDIT_ID=guna==='ini'?d.idIni:d.idLepas;
+  PRESTASI_EDIT_ID=guna.id;
   document.getElementById('m-prestasi-edit-atlet').innerHTML=pilihanAtletPrestasi();
   document.getElementById('m-prestasi-edit-atlet').value=athlete;
   document.getElementById('m-prestasi-edit-acara').value=acara;
   document.getElementById('m-prestasi-edit-bulan').innerHTML=pilihanBulanPrestasi();
-  document.getElementById('m-prestasi-edit-bulan').value=PRESTASI_BULAN[guna].kod;
-  document.getElementById('m-prestasi-edit-bacaan').value=d[guna];
+  document.getElementById('m-prestasi-edit-bulan').value=guna.kod;
+  document.getElementById('m-prestasi-edit-bacaan').value=guna.v;
   openModal('modal-kemaskini-prestasi');
 }
 function padamPrestasi(acara){
   var d=dataPrestasi(document.getElementById('prestasi-athlete').value,acara);
-  var id=d.idIni||d.idLepas;
-  if(!id){toast('Tiada rekod prestasi untuk dipadam.');return;}
-  pilihPadam('prestasi',id);
+  var r=rekodTerbaharu(d);
+  if(!r){toast('Tiada rekod prestasi untuk dipadam.');return;}
+  pilihPadam('prestasi',r.id);
 }
 async function simpanPrestasi(aksi){
   var p=aksi==='tambah'?'m-prestasi-':'m-prestasi-edit-';
@@ -2876,7 +2959,17 @@ var PAKEJ_SENARAI=null;
 var PAKEJ_EDIT_ID=null;
 async function muatPakejSenarai(){
   PAKEJ_SENARAI=(await api('api/pakej.php')).data;
+  isiPenapisPakej();
   return PAKEJ_SENARAI;
+}
+// Penapis pakej di semua halaman admin mengikut pangkalan data (pilihan semasa dikekalkan).
+function isiPenapisPakej(){
+  ['atlet-pakej-filter','bayar-pakej-filter','prestasi-pakej-filter','hadir-pakej-filter','laporan-pakej-individu','laporan-pakej-filter'].forEach(function(id){
+    var sel=document.getElementById(id),nilai=sel.value;
+    sel.innerHTML='<option>Semua Pakej</option>'+PAKEJ_SENARAI.map(function(p){return '<option>'+esc(p.nama_pakej)+'</option>';}).join('');
+    sel.value=nilai;
+    if(sel.selectedIndex<0)sel.selectedIndex=0;
+  });
 }
 async function loadPakej(){
   var tbody=document.getElementById('pakej-tbody');
@@ -3089,8 +3182,8 @@ async function muatkanDashboardAtlet(){
         :'Invois '+t.bulan+' belum dibayar ('+rm2(t.jumlah)+').';
     }
     document.getElementById('dashInvoisNotif').style.display=t?'':'none';
-    // Kad prestasi: bacaan terkini 4 acara dan perubahan berbanding bacaan sebelumnya.
-    document.getElementById('dash-kp-bulan').textContent='KAD PRESTASI · '+String(d.bulan_semasa).toUpperCase();
+    // Kad prestasi: bacaan terkini 4 acara dan perubahan berbanding purata 3 bulan sebelumnya.
+    document.getElementById('dash-kp-bulan').textContent='KAD PRESTASI · '+String(d.bulan_prestasi||d.bulan_semasa).toUpperCase();
     document.getElementById('dash-kp-nama').textContent=d.atlet.nama||'-';
     document.getElementById('dash-kp-pakej').textContent=d.atlet.pakej||'-';
     var ikutAcara={},terbaik=null;
@@ -3303,7 +3396,7 @@ async function padamAtlet() {
 // Kad pakej halaman utama mengikut jadual pakej_sukan (pakej baharu admin turut dipaparkan).
 async function muatPakejLanding(){
   try{
-    var senarai=(await api('api/pakej.php')).data;
+    var senarai=await muatPakejSenarai();
     if(!senarai.length)return;
     document.getElementById('landing-pakej').innerHTML=senarai.map(function(p){
       var poster=p.poster?"background-image:url('"+esc(encodeURI(p.poster))+"');background-size:contain;background-repeat:no-repeat;background-position:center;":'background:var(--bg);';

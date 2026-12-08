@@ -46,6 +46,8 @@ try {
         if ($nama === '') gagal(GAGAL_FORMAT . 'Sila isi nama penuh.');
         if ($noKp === '') gagal(GAGAL_FORMAT . 'No. kad pengenalan mesti 12 digit (contoh: 010101-01-0101).');
         if (!tarikhSah($tarikhLahir) || $tarikhLahir >= date('Y-m-d')) gagal(GAGAL_FORMAT . 'Tarikh lahir tidak sah.');
+        if (!kpSepadan($noKp, $tarikhLahir)) gagal(GAGAL_FORMAT . 'No. kad pengenalan tidak sepadan dengan tarikh lahir.');
+        if ($ralatUmur = ralatUmurPakej($pakej['nama_pakej'], $tarikhLahir)) gagal(GAGAL_FORMAT . $ralatUmur);
         $stmt = $pdo->prepare('SELECT 1 FROM atlet WHERE no_kp = ?');
         $stmt->execute([$noKp]);
         if ($stmt->fetch()) gagal(GAGAL_FORMAT . 'No. kad pengenalan ini sudah didaftarkan.');

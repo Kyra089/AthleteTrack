@@ -23,7 +23,9 @@ if (!is_array($rekod) || !$rekod) {
 try {
     $padam = $pdo->prepare('DELETE FROM kehadiran WHERE atlet_id = ? AND tarikh = ?');
     $tambah = $pdo->prepare('INSERT INTO kehadiran (atlet_id, tarikh, status) VALUES (?, ?, ?)');
-    $semakAtlet = $pdo->prepare('SELECT a.id FROM atlet a WHERE a.id = ? AND ' . SQL_KATEGORI_ATLET . " <> 'belum'");
+    $semakAtlet = $pdo->prepare('SELECT a.id, ps.hari,
+        EXISTS (SELECT 1 FROM kehadiran k WHERE k.atlet_id = a.id AND k.tarikh = ?) AS ada_rekod
+        FROM atlet a ' . SQL_PAKEJ_ATLET . ' WHERE a.id = ? AND ' . SQL_KATEGORI_ATLET . " <> 'belum'");
 
     $pdo->beginTransaction();
     foreach ($rekod as $r) {
@@ -33,10 +35,15 @@ try {
             $pdo->rollBack();
             jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Data kehadiran tidak sah.']);
         }
-        $semakAtlet->execute([$atletId]);
-        if (!$semakAtlet->fetch()) {
+        $semakAtlet->execute([$tarikh, $atletId]);
+        $atlet = $semakAtlet->fetch();
+        if (!$atlet) {
             $pdo->rollBack();
             jawab(404, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Atlet tidak dijumpai atau belum berdaftar.']);
+        }
+        if ($status !== '' && !$atlet['ada_rekod'] && !adaLatihan($atlet['hari'], $tarikh)) {
+            $pdo->rollBack();
+            jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Atlet ini tiada latihan pada tarikh tersebut.']);
         }
         // Satu rekod sahaja bagi setiap atlet pada satu tarikh.
         $padam->execute([$atletId, $tarikh]);

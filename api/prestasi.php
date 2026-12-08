@@ -1,5 +1,5 @@
 <?php
-// GET  : atlet + rekod prestasi bulan ini dan bulan lepas.
+// GET  : atlet + rekod prestasi bulan ini dan 3 bulan sebelumnya.
 // POST : {"aksi":"tambah"|"kemaskini"|"padam", ...}
 // Satu rekod = satu bacaan bagi (atlet, acara, bulan). Lajur tarikh menyimpan hari pertama bulan.
 require_once __DIR__ . '/_init.php';
@@ -11,7 +11,7 @@ const ACARA_PRESTASI = ['Larian 100m (saat)', 'Lompat Jauh (m)', 'Lompat Tinggi 
 try {
     if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $ini = new DateTimeImmutable('first day of this month');
-        $lepas = $ini->modify('-1 month');
+        $sebelum = array_map(fn($n) => $ini->modify("-$n month"), [3, 2, 1]);
 
         // Hanya atlet berdaftar (yuran pendaftaran telah dibayar), sama seperti kehadiran.
         $atlet = $pdo->query('SELECT a.id, a.nama, ' . SQL_NAMA_PAKEJ . ' AS pakej FROM atlet a ' . SQL_PAKEJ_ATLET
@@ -24,9 +24,9 @@ try {
 
         $stmt = $pdo->prepare(
             "SELECT id, atlet_id, acara, DATE_FORMAT(tarikh, '%Y-%m') AS bulan, markah
-             FROM prestasi WHERE tarikh IN (?, ?) AND acara IS NOT NULL"
+             FROM prestasi WHERE tarikh BETWEEN ? AND ? AND acara IS NOT NULL"
         );
-        $stmt->execute([$lepas->format('Y-m-d'), $ini->format('Y-m-d')]);
+        $stmt->execute([$sebelum[0]->format('Y-m-d'), $ini->format('Y-m-d')]);
         $rekod = $stmt->fetchAll();
         foreach ($rekod as &$r) {
             $r['id'] = (int)$r['id'];
@@ -39,7 +39,7 @@ try {
             'success' => true,
             'data' => [
                 'bulan_ini' => ['kod' => $ini->format('Y-m'), 'nama' => namaBulan($ini)],
-                'bulan_lepas' => ['kod' => $lepas->format('Y-m'), 'nama' => namaBulan($lepas)],
+                'bulan_sebelum' => array_map(fn($b) => ['kod' => $b->format('Y-m'), 'nama' => namaBulan($b)], $sebelum),
                 'atlet' => $atlet,
                 'rekod' => $rekod
             ]
@@ -74,6 +74,9 @@ try {
 
     if (!$atletId || !in_array($acara, ACARA_PRESTASI, true) || !preg_match('/^\d{4}-\d{2}$/', $bulan) || !tarikhSah($bulan . '-01')) {
         jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Sila lengkapkan atlet, acara dan bulan.']);
+    }
+    if ($bulan > date('Y-m')) {
+        jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Prestasi tidak boleh direkod untuk bulan akan datang.']);
     }
     if ($bacaan === false || $bacaan <= 0 || $bacaan >= 1000) {
         jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Bacaan mestilah nombor positif (contoh: 13.5).']);

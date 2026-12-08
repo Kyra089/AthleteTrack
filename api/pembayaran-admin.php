@@ -69,7 +69,7 @@ try {
             $i = $stmt->fetch();
             $status === 'sah'
                 ? emelAtlet($pdo, (int)$i['atlet_id'], "Pembayaran {$i['bulan']} Disahkan",
-                    "Pembayaran anda bagi {$i['bulan']} (RM" . number_format((float)$i['jumlah'], 2) . ') telah disahkan oleh admin. Terima kasih.')
+                    "Pembayaran anda bagi {$i['bulan']} (RM" . number_format((float)$i['jumlah'], 2) . ') telah disahkan oleh admin. Terima kasih.', false)
                 : emelAtlet($pdo, (int)$i['atlet_id'], "Bukti Pembayaran {$i['bulan']} Ditolak",
                     "Bukti pembayaran anda bagi {$i['bulan']} telah ditolak oleh admin. Sila log masuk dan muat naik bukti pembayaran yang baharu.");
         }

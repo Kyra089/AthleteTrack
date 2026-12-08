@@ -112,6 +112,27 @@ function normalKp(string $kp): string {
     return strlen($digit) === 12 ? substr($digit, 0, 6) . '-' . substr($digit, 6, 2) . '-' . substr($digit, 8) : '';
 }
 
+// 6 digit pertama No. KP (YYMMDD) mesti sama dengan tarikh lahir.
+function kpSepadan(string $kp, string $tarikhLahir): bool {
+    return substr($kp, 0, 6) === (new DateTimeImmutable($tarikhLahir))->format('ymd');
+}
+
+// Had umur diambil daripada nama pakej, contoh "Pakej Larian Jarak Jauh (9-18 Tahun)". Pulangkan mesej jika umur di luar had.
+function ralatUmurPakej(string $namaPakej, string $tarikhLahir): string {
+    if (!preg_match('/(\d+)\s*-\s*(\d+)\s*tahun/i', $namaPakej, $had)) {
+        return '';
+    }
+    $umur = (new DateTimeImmutable($tarikhLahir))->diff(new DateTimeImmutable('today'))->y;
+    return $umur < (int)$had[1] || $umur > (int)$had[2] ? "Pakej ini untuk umur $had[1] hingga $had[2] tahun." : '';
+}
+
+// Adakah pakej ini mempunyai latihan pada tarikh tersebut? Pakej tanpa nama hari yang dikenali dianggap ada latihan.
+function adaLatihan(?string $hari, string $tarikh): bool {
+    $nama = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+    $latihan = array_filter($nama, fn($h) => stripos((string)$hari, $h) !== false);
+    return !$latihan || in_array($nama[(int)date('w', strtotime($tarikh))], $latihan, true);
+}
+
 function telefonSah(string $tel): bool {
     return (bool)preg_match('/^0\d{1,2}-?\d{7,8}$/', str_replace(' ', '', $tel));
 }
@@ -144,7 +165,7 @@ function invoisDaftarBelumBayar(PDO $pdo, int $atletId): ?array {
 }
 
 // E-mel notifikasi kepada atlet (diabaikan dengan senyap jika e-mel belum dikonfigurasi).
-function emelAtlet(PDO $pdo, int $atletId, string $subjek, string $isi): bool {
+function emelAtlet(PDO $pdo, int $atletId, string $subjek, string $isi, bool $arahanBayar = true): bool {
     require_once __DIR__ . '/emel.php';
     if (!emelDikonfigurasi()) {
         return false;
@@ -156,9 +177,11 @@ function emelAtlet(PDO $pdo, int $atletId, string $subjek, string $isi): bool {
         return false;
     }
     $badan = "Assalamualaikum dan salam sejahtera {$a['nama']},\n\n$isi\n\n"
-        . "Bayaran melalui pindahan bank ke Maybank 5621-0685-7064 (Shah Alam Athletics). "
-        . "Selepas membayar, sila log masuk ke AthleteTrack dan muat naik bukti pembayaran.\n\n"
-        . "Terima kasih.\nKelab Olahraga Shah Alam\n\n(E-mel ini dijana secara automatik oleh sistem AthleteTrack.)";
+        . ($arahanBayar
+            ? "Bayaran melalui pindahan bank ke Maybank 5621-0685-7064 (Shah Alam Athletics). "
+                . "Selepas membayar, sila log masuk ke AthleteTrack dan muat naik bukti pembayaran.\n\nTerima kasih.\n"
+            : '')
+        . "Kelab Olahraga Shah Alam";
     return hantarEmel($a['email'], $subjek, $badan);
 }
 

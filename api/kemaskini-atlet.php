@@ -27,6 +27,23 @@ if (!$id || $id < 1) {
     jawab(422, ['success' => false, 'message' => 'ID atlet tidak sah.']);
 }
 
+try {
+    $stmt = $pdo->prepare('SELECT no_kp, tarikh_lahir, pakej_id FROM atlet WHERE id = ?');
+    $stmt->execute([$id]);
+    $asal = $stmt->fetch();
+} catch (PDOException $e) {
+    error_log('AthleteTrack update athlete error: ' . $e->getMessage());
+    jawab(500, ['success' => false, 'message' => GAGAL . 'Sila cuba lagi.']);
+}
+if (!$asal) {
+    jawab(404, ['success' => false, 'message' => 'Rekod atlet tidak dijumpai.']);
+}
+// Atlet yang didaftarkan dengan pasport: nombor sedia ada dikekalkan.
+$pasport = normalKp((string)$asal['no_kp']) === '' && trim((string)($data['no_kp'] ?? '')) === $asal['no_kp'];
+if ($pasport) {
+    $noKp = $asal['no_kp'];
+}
+
 if (
     $nama === '' || $noKp === '' || $tarikhLahir === '' ||
     $pakej === '' || $sesi === '' || $telefon === '' || $email === ''
@@ -46,6 +63,10 @@ if (!tarikhSah($tarikhLahir) || $tarikhLahir > date('Y-m-d')) {
     jawab(422, ['success' => false, 'message' => GAGAL . 'Tarikh lahir tidak sah.']);
 }
 
+if (!$pasport && ($noKp !== $asal['no_kp'] || $tarikhLahir !== $asal['tarikh_lahir']) && !kpSepadan($noKp, $tarikhLahir)) {
+    jawab(422, ['success' => false, 'message' => GAGAL . 'No. kad pengenalan tidak sepadan dengan tarikh lahir.']);
+}
+
 // Sesi mesti sepadan dengan pakej yang dipilih (bagi pakej standard).
 if (isset(PAKEJ_SESI[$pakej]) && !in_array($sesi, PAKEJ_SESI[$pakej], true)) {
     jawab(422, ['success' => false, 'message' => GAGAL . 'Pilihan sesi tidak sah untuk pakej ini.']);
@@ -55,6 +76,10 @@ try {
     $infoPakej = cariPakej($pdo, $pakej);
     if (!$infoPakej) {
         jawab(422, ['success' => false, 'message' => GAGAL . 'Pilihan pakej tidak sah.']);
+    }
+    // Had umur disemak apabila pakej ditukar sahaja, supaya atlet sedia ada yang melepasi umur masih boleh dikemaskini.
+    if ((int)$infoPakej['id'] !== (int)$asal['pakej_id'] && ($ralatUmur = ralatUmurPakej($infoPakej['nama_pakej'], $tarikhLahir))) {
+        jawab(422, ['success' => false, 'message' => GAGAL . $ralatUmur]);
     }
 
     $stmt = $pdo->prepare(
@@ -75,15 +100,6 @@ try {
         $email,
         $id
     ]);
-
-    if ($stmt->rowCount() === 0) {
-        $semak = $pdo->prepare('SELECT id FROM atlet WHERE id = ?');
-        $semak->execute([$id]);
-
-        if (!$semak->fetch()) {
-            jawab(404, ['success' => false, 'message' => 'Rekod atlet tidak dijumpai.']);
-        }
-    }
 
     jawab(200, [
         'success' => true,

@@ -36,16 +36,23 @@ try {
         }
     }
 
-    // Bacaan terkini bagi setiap acara berbanding bacaan sebelumnya.
+    // Bacaan terkini bagi setiap acara berbanding purata 3 bulan sebelumnya.
     $stmt = $pdo->prepare('SELECT acara, tarikh, markah FROM prestasi
                            WHERE atlet_id = ? AND acara IS NOT NULL ORDER BY acara, tarikh DESC');
     $stmt->execute([$atletId]);
     $prestasi = [];
+    $had = [];
+    $lama = [];
+    $bulanPrestasi = null;
     foreach ($stmt->fetchAll() as $p) {
-        if (!isset($prestasi[$p['acara']])) {
-            $prestasi[$p['acara']] = ['acara' => $p['acara'], 'terkini' => (float)$p['markah'], 'sebelum' => null];
-        } elseif ($prestasi[$p['acara']]['sebelum'] === null) {
-            $prestasi[$p['acara']]['sebelum'] = (float)$p['markah'];
+        $acara = $p['acara'];
+        if (!isset($prestasi[$acara])) {
+            $prestasi[$acara] = ['acara' => $acara, 'terkini' => (float)$p['markah'], 'sebelum' => null];
+            $had[$acara] = (new DateTimeImmutable($p['tarikh']))->modify('-3 month')->format('Y-m-d');
+            $bulanPrestasi = max($bulanPrestasi ?? '', $p['tarikh']);
+        } elseif ($p['tarikh'] >= $had[$acara]) {
+            $lama[$acara][] = (float)$p['markah'];
+            $prestasi[$acara]['sebelum'] = array_sum($lama[$acara]) / count($lama[$acara]);
         }
     }
 
@@ -60,6 +67,7 @@ try {
             'jumlah_sesi' => (int)$hadir['jumlah'],
             'invois_terkini' => $invois[0] ?? null,
             'invois_tertunggak' => $tertunggak,
+            'bulan_prestasi' => $bulanPrestasi ? namaBulan(new DateTimeImmutable($bulanPrestasi)) : null,
             'prestasi' => array_values($prestasi)
         ]
     ]);
