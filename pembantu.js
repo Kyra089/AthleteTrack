@@ -180,7 +180,7 @@
     '.pb-kotak{position:fixed;right:20px;bottom:90px;width:360px;max-width:calc(100vw - 24px);height:500px;max-height:calc(100vh - 120px);background:var(--surface);border:1px solid var(--border);border-radius:6px;box-shadow:0 18px 44px rgba(43,48,56,.3);display:flex;flex-direction:column;overflow:hidden;z-index:440;}' +
     '.pb-kotak[hidden]{display:none;}' +
     '.pb-hd{background:linear-gradient(105deg,var(--ink) 0 76%,var(--pri) 76% 82%,var(--ink) 82% 86%,var(--pri) 86%);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;}' +
-    '.pb-hd b{display:block;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:20px;line-height:1.1;text-transform:uppercase;}.pb-hd small{font-size:12px;opacity:.85;}' +
+    '.pb-hd b{display:block;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:20px;line-height:1.1;text-transform:uppercase;}' +
     '.pb-hd button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer;padding:4px 8px;}' +
     '.pb-isi{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg);}' +
     '.pb-m{max-width:88%;padding:9px 12px;border-radius:6px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;}' +
@@ -194,7 +194,7 @@
 
   var akar = document.createElement('div');
   akar.id = 'pembantu';
-  akar.innerHTML = '<div class="pb-kotak" role="dialog" aria-label="Pembantu AthleteTrack" hidden><div class="pb-hd"><div><b>Pembantu AthleteTrack</b><small>AI asas · bantuan penggunaan sistem</small></div><button type="button" aria-label="Tutup">✕</button></div>' +
+  akar.innerHTML = '<div class="pb-kotak" role="dialog" aria-label="Pembantu AthleteTrack" hidden><div class="pb-hd"><div><b>Pembantu AthleteTrack</b></div><button type="button" aria-label="Tutup">✕</button></div>' +
     '<div class="pb-isi" aria-live="polite"></div><form class="pb-ft"><input class="inp" type="text" maxlength="200" autocomplete="off" placeholder="Taip soalan anda..." aria-label="Soalan"><button class="btn btn-primary" type="submit">Hantar</button></form></div>' +
     '<button type="button" class="pb-butang" aria-label="Buka pembantu">' + IKON + '</button>';
   document.body.appendChild(akar);
