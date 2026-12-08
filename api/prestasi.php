@@ -64,7 +64,7 @@ try {
     }
 
     if ($aksi !== 'tambah' && $aksi !== 'kemaskini') {
-        jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Aksi tidak sah.']);
+        jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Tindakan tidak sah.']);
     }
 
     $atletId = filter_var($data['atlet_id'] ?? null, FILTER_VALIDATE_INT);
@@ -76,7 +76,7 @@ try {
         jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Sila lengkapkan atlet, acara dan bulan.']);
     }
     if ($bulan > date('Y-m')) {
-        jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Prestasi tidak boleh direkod untuk bulan akan datang.']);
+        jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Prestasi tidak boleh direkodkan untuk bulan akan datang.']);
     }
     if ($bacaan === false || $bacaan <= 0 || $bacaan >= 1000) {
         jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Bacaan mestilah nombor positif (contoh: 13.5).']);

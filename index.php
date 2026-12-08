@@ -711,7 +711,7 @@ td:last-child{white-space:nowrap;}
         <span class="back-link" onclick="go(&#39;p-login&#39;)">← Kembali ke Log Masuk</span>
         <div class="auth-h">Lupa Kata Laluan?</div>
         <div class="fg"><label>Alamat E-mel<span class="req">*</span></label><input class="inp" id="lupa-email" type="email" placeholder="nama@emel.com"></div>
-        <button class="btn btn-dark btn-block btn-lg" onclick="lupaKataLaluan()">Hantar Pautan Reset</button>
+        <button class="btn btn-dark btn-block btn-lg" onclick="lupaKataLaluan()">Hantar Kata Laluan Baharu</button>
         <p style="font-size:12px;color:var(--tx3);text-align:center;margin-top:12px;">Semak folder <em>spam</em> jika tiada e-mel dalam 5 minit.</p>
       </div>
       <div class="auth-panel">
@@ -745,7 +745,7 @@ td:last-child{white-space:nowrap;}
         <span class="back-link" onclick="go(&#39;p-daftar&#39;)">← Kembali</span>
         <div class="steps"><div class="step-inner"><div class="step-dot done">✓</div><div class="step-lbl">Akaun</div></div><div class="step-line done"></div><div class="step-inner"><div class="step-dot active">2</div><div class="step-lbl">Maklumat</div></div><div class="step-line "></div><div class="step-inner"><div class="step-dot ">3</div><div class="step-lbl">Persetujuan</div></div><div class="step-line "></div><div class="step-inner"><div class="step-dot ">4</div><div class="step-lbl">Invois</div></div></div>
         <div class="auth-h">Maklumat Atlet</div>
-        <div class="fg"><label>Pilih pakej<span class="req">*</span></label><select class="inp" id="daftarPakej"><option value="">-- Pilih pakej --</option><option value="Hari Biasa">Pakej Hari Biasa (Track &amp; Field, Isnin &amp; Khamis) — RM180/bln</option><option value="Hari Sabtu">Pakej Hari Sabtu (Track &amp; Field, Sabtu) — RM160/bln</option><option value="Lompat Tinggi">Pakej Lompat Tinggi (Sabtu) — RM160/bln</option><option value="Latihan Lontaran">Pakej Latihan Lontaran (Isnin) — RM160/bln</option><option value="Larian Jarak Jauh (Dewasa)">Pakej Larian Jarak Jauh (Dewasa) (Isnin &amp; Khamis) — RM180/bln</option><option value="Larian Jarak Jauh (9-18 Tahun)">Pakej Larian Jarak Jauh (9-18 Tahun) (Isnin &amp; Khamis) — RM180/bln</option></select></div>
+        <div class="fg"><label>Pilih pakej<span class="req">*</span></label><select class="inp" id="daftarPakej"><option value="">-- Pilih pakej --</option><option value="Hari Biasa">Pakej Hari Biasa (Track &amp; Field, Isnin &amp; Khamis) — RM180/bulan</option><option value="Hari Sabtu">Pakej Hari Sabtu (Track &amp; Field, Sabtu) — RM160/bulan</option><option value="Lompat Tinggi">Pakej Lompat Tinggi (Sabtu) — RM160/bulan</option><option value="Latihan Lontaran">Pakej Latihan Lontaran (Isnin) — RM160/bulan</option><option value="Larian Jarak Jauh (Dewasa)">Pakej Larian Jarak Jauh (Dewasa) (Isnin &amp; Khamis) — RM180/bulan</option><option value="Larian Jarak Jauh (9-18 Tahun)">Pakej Larian Jarak Jauh (9-18 Tahun) (Isnin &amp; Khamis) — RM180/bulan</option></select></div>
         <div class="fg"><label>Nama penuh<span class="req">*</span></label><input class="inp" id="daftar-nama" type="text" placeholder="Seperti dalam kad pengenalan"></div>
         <div class="fg"><label>No. kad pengenalan<span class="req">*</span></label><input class="inp" id="daftar-kp" type="text" placeholder="Contoh: 010101-01-0101"></div>
         <div class="fg"><label>Tarikh lahir<span class="req">*</span></label><input class="inp" id="daftar-tarikhlahir" type="date" placeholder=""></div>
@@ -829,7 +829,7 @@ td:last-child{white-space:nowrap;}
         </div>
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;margin-bottom:24px;padding:12px;background:var(--pri-l);border-radius:var(--radius-sm);border:1px solid var(--pri-l2);">
           <input type="checkbox" id="deklarasi-setuju" style="width:16px;height:16px;accent-color:var(--pri);">
-          <span>Saya Setuju dengan terma dan syarat di atas.</span>
+          <span>Saya bersetuju dengan terma dan syarat di atas.</span>
         </label>
         <button class="btn btn-dark btn-block btn-lg" onclick="daftarAction()">Teruskan</button>
       </div>
@@ -860,13 +860,13 @@ td:last-child{white-space:nowrap;}
         </div>
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;font-size:12.5px;">
           <strong>Maklumat Pembayaran:</strong> Maybank &nbsp;5621-0685-7064 &nbsp;(Shah Alam Athletics)<br>
-          <span style="color:var(--tx2);">Selepas bayar, muat naik bukti pembayaran di bawah.</span>
+          <span style="color:var(--tx2);">Selepas membuat pembayaran, muat naik bukti pembayaran di bawah.</span>
         </div>
         <input type="file" id="daftar-bukti-input" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" style="display:none;" onchange="hantarBuktiPendaftaran(this)">
         <div class="upload-zone" style="margin-bottom:12px;" onclick="document.getElementById(&#39;daftar-bukti-input&#39;).click()">
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
-          <p>Klik untuk muat naik bukti pembayaran</p>
-          <small>JPG, PNG atau PDF · maks 5MB</small>
+          <p>Klik untuk memuat naik bukti pembayaran</p>
+          <small>JPG, PNG atau PDF · maksimum 5MB</small>
         </div>
         <p style="font-size:11.5px;color:var(--tx3);margin-top:10px;text-align:center;">* Pembayaran pertama <strong>wajib diselesaikan</strong> untuk melengkapkan pendaftaran sebagai atlet.</p>
       </div>
@@ -966,8 +966,8 @@ td:last-child{white-space:nowrap;}
             <input type="file" id="bukti-input" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" style="display:none;" onchange="hantarBukti(this)">
             <div class="upload-zone" onclick="pilihFailBukti()">
               <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
-              <p>Klik untuk pilih fail</p>
-              <small>JPG, PNG atau PDF · maks 5MB</small>
+              <p>Klik untuk memilih fail</p>
+              <small>JPG, PNG atau PDF · maksimum 5MB</small>
             </div>
           </div>
           <div class="card card-body" id="invoisTerkiniCard">
@@ -1012,7 +1012,7 @@ td:last-child{white-space:nowrap;}
           <div class="metric">
             <div class="metric-top"><div class="metric-label">Jumlah Atlet</div><div class="metric-ic" style="background:var(--pri-l);color:var(--pri);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/></svg></div></div>
             <div class="metric-val" id="dash-admin-atlet">–</div>
-            <div class="metric-note">Atlet aktif berdaftar</div>
+            <div class="metric-note">Atlet berdaftar</div>
           </div>
           <div class="metric">
             <div class="metric-top"><div class="metric-label" id="dash-admin-kutipan-label">Kutipan Yuran</div><div class="metric-ic" style="background:var(--gn-l);color:var(--gn);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg></div></div>
@@ -1020,14 +1020,14 @@ td:last-child{white-space:nowrap;}
             <div class="metric-note" id="dash-admin-kutipan-note">-</div>
           </div>
           <div class="metric">
-            <div class="metric-top"><div class="metric-label">Kehadiran Purata</div><div class="metric-ic" style="background:var(--blue-l);color:var(--blue);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg></div></div>
+            <div class="metric-top"><div class="metric-label">Purata Kehadiran</div><div class="metric-ic" style="background:var(--blue-l);color:var(--blue);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg></div></div>
             <div class="metric-val" id="dash-admin-hadir">–</div>
             <div class="metric-note" id="dash-admin-hadir-note">-</div>
           </div>
           <div class="metric">
             <div class="metric-top"><div class="metric-label">Yuran Tertunggak</div><div class="metric-ic" style="background:var(--rd-l);color:var(--rd);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/></svg></div></div>
             <div class="metric-val" style="color:var(--rd);" id="dash-admin-tertunggak">–</div>
-            <div class="metric-note">Atlet belum bayar</div>
+            <div class="metric-note">Atlet belum membayar</div>
           </div>
         </div>
         <div class="g2">
@@ -1102,7 +1102,7 @@ td:last-child{white-space:nowrap;}
         <div class="pg-hd">
           <div class="left"><div class="pg-title">Senarai Atlet</div></div>
           <div class="gap-row">
-            <input class="inp" id="atlet-search" oninput="filterAtlet()" placeholder="Cari nama atau KP..." style="width:220px;">
+            <input class="inp" id="atlet-search" oninput="filterAtlet()" placeholder="Cari nama atau No. KP..." style="width:220px;">
             <select class="inp" id="atlet-pakej-filter" onchange="filterAtlet()" style="width:180px;"><option>Semua Pakej</option><option>Pakej Hari Sabtu</option><option>Pakej Hari Biasa</option><option>Pakej Lompat Tinggi</option><option>Pakej Latihan Lontaran</option><option>Pakej Larian Jarak Jauh (Dewasa)</option><option>Pakej Larian Jarak Jauh (9-18 Tahun)</option></select>
             <button class="btn btn-outline btn-sm" onclick="openReportAtlet()">Jana PDF</button>
           </div>
@@ -1183,7 +1183,7 @@ td:last-child{white-space:nowrap;}
           </div>
           <div class="tbl-wrap" style="margin-bottom:16px;">
             <table>
-              <thead><tr><th>Acara</th><th style="text-align:center;">Purata 3 Bulan Sebelum<br><span class="prestasi-bln-lepas" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Bulan Ini<br><span class="prestasi-bln-ini" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Perubahan</th><th>Tindakan</th></tr></thead>
+              <thead><tr><th>Acara</th><th style="text-align:center;">Purata 3 Bulan Sebelumnya<br><span class="prestasi-bln-lepas" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Bulan Ini<br><span class="prestasi-bln-ini" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Perubahan</th><th>Tindakan</th></tr></thead>
               <tbody id="prestasi-individu-tbody"></tbody>
             </table>
           </div>
@@ -1205,7 +1205,7 @@ td:last-child{white-space:nowrap;}
           <div class="podium" id="prestasi-podium" hidden></div>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>#</th><th>Nama Atlet</th><th>Pakej</th><th style="text-align:center;">Purata 3 Bulan Sebelum<br><span class="prestasi-bln-lepas" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Bulan Ini<br><span class="prestasi-bln-ini" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Perubahan</th></tr></thead>
+              <thead><tr><th>#</th><th>Nama Atlet</th><th>Pakej</th><th style="text-align:center;">Purata 3 Bulan Sebelumnya<br><span class="prestasi-bln-lepas" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Bulan Ini<br><span class="prestasi-bln-ini" style="font-weight:400;text-transform:none;font-size:11px;">(-)</span></th><th style="text-align:center;">Perubahan</th></tr></thead>
               <tbody id="prestasi-keseluruhan-tbody"></tbody>
             </table>
           </div>
@@ -1398,7 +1398,7 @@ td:last-child{white-space:nowrap;}
       <div><div class="modal-title">Tambah Pakej Sukan</div><div class="modal-sub">Isi butiran pakej latihan baharu</div></div>
       <button class="modal-close" onclick="closeModal(&#39;modal-tambah-pakej&#39;)">✕</button>
     </div>
-    <div class="modal-body"><div class="fg"><label>Nama Pakej<span class="req">*</span></label><input class="inp" id="m-pakej-nama" type="text" placeholder="Contoh: Pakej Hari Sabtu"></div><div class="fg"><label>Sukan<span class="req">*</span></label><input class="inp" id="m-pakej-sukan" type="text" placeholder="Contoh: Track &amp; Field (Larian Pecut &amp; Asas)"></div><div class="g2"><div class="fg"><label>Hari Latihan<span class="req">*</span></label><input class="inp" id="m-pakej-hari" type="text" placeholder="Contoh: Isnin &amp; Khamis"></div><div class="fg"><label>Yuran (RM)<span class="req">*</span></label><input class="inp" id="m-pakej-yuran" type="number" placeholder="Contoh: 180"></div></div><div class="fg"><label>Sesi<span class="req">*</span></label><select class="inp" id="m-pakej-sesi"><option>Pagi</option><option>Petang</option><option>Malam</option><option>Petang / Malam</option></select></div><div class="fg"><label>Poster Pakej</label><input type="file" id="m-pakej-poster" accept="image/jpeg,image/png" style="display:none;" onchange="pilihPoster(this)"><div class="upload-zone" onclick="document.getElementById(&#39;m-pakej-poster&#39;).click()"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><p>Klik untuk muat naik poster</p><small>JPG atau PNG · 600x800px dicadangkan</small></div></div></div>
+    <div class="modal-body"><div class="fg"><label>Nama Pakej<span class="req">*</span></label><input class="inp" id="m-pakej-nama" type="text" placeholder="Contoh: Pakej Hari Sabtu"></div><div class="fg"><label>Sukan<span class="req">*</span></label><input class="inp" id="m-pakej-sukan" type="text" placeholder="Contoh: Track &amp; Field (Larian Pecut &amp; Asas)"></div><div class="g2"><div class="fg"><label>Hari Latihan<span class="req">*</span></label><input class="inp" id="m-pakej-hari" type="text" placeholder="Contoh: Isnin &amp; Khamis"></div><div class="fg"><label>Yuran (RM)<span class="req">*</span></label><input class="inp" id="m-pakej-yuran" type="number" placeholder="Contoh: 180"></div></div><div class="fg"><label>Sesi<span class="req">*</span></label><select class="inp" id="m-pakej-sesi"><option>Pagi</option><option>Petang</option><option>Malam</option><option>Petang / Malam</option></select></div><div class="fg"><label>Poster Pakej</label><input type="file" id="m-pakej-poster" accept="image/jpeg,image/png" style="display:none;" onchange="pilihPoster(this)"><div class="upload-zone" onclick="document.getElementById(&#39;m-pakej-poster&#39;).click()"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><p>Klik untuk memuat naik poster</p><small>JPG atau PNG · 600x800px dicadangkan</small></div></div></div>
     <div class="modal-ft"><button class="btn btn-outline" onclick="closeModal(this.closest(&#39;.modal-bg&#39;).id)">Batal</button><button class="btn btn-primary" onclick="simpanPakej(&#39;tambah&#39;)">Simpan</button></div>
   </div>
 </div>
@@ -1408,7 +1408,7 @@ td:last-child{white-space:nowrap;}
       <div><div class="modal-title">Kemaskini Pakej Sukan</div><div class="modal-sub">Ubah butiran pakej yang dipilih</div></div>
       <button class="modal-close" onclick="closeModal(&#39;modal-kemaskini-pakej&#39;)">✕</button>
     </div>
-    <div class="modal-body"><div class="fg"><label>Nama Pakej<span class="req">*</span></label><input class="inp" id="m-pakej-edit-nama" type="text" placeholder="Contoh: Pakej Hari Sabtu"></div><div class="fg"><label>Sukan<span class="req">*</span></label><input class="inp" id="m-pakej-edit-sukan" type="text" placeholder="Contoh: Track &amp; Field (Larian Pecut &amp; Asas)"></div><div class="g2"><div class="fg"><label>Hari Latihan<span class="req">*</span></label><input class="inp" id="m-pakej-edit-hari" type="text" placeholder="Contoh: Isnin &amp; Khamis"></div><div class="fg"><label>Yuran (RM)<span class="req">*</span></label><input class="inp" id="m-pakej-edit-yuran" type="number" placeholder="Contoh: 180"></div></div><div class="fg"><label>Sesi<span class="req">*</span></label><select class="inp" id="m-pakej-edit-sesi"><option>Pagi</option><option>Petang</option><option>Malam</option><option>Petang / Malam</option></select></div><div class="fg"><label>Poster Pakej</label><input type="file" id="m-pakej-edit-poster" accept="image/jpeg,image/png" style="display:none;" onchange="pilihPoster(this)"><div class="upload-zone" onclick="document.getElementById(&#39;m-pakej-edit-poster&#39;).click()"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><p>Klik untuk muat naik poster</p><small>JPG atau PNG · 600x800px dicadangkan</small></div></div></div>
+    <div class="modal-body"><div class="fg"><label>Nama Pakej<span class="req">*</span></label><input class="inp" id="m-pakej-edit-nama" type="text" placeholder="Contoh: Pakej Hari Sabtu"></div><div class="fg"><label>Sukan<span class="req">*</span></label><input class="inp" id="m-pakej-edit-sukan" type="text" placeholder="Contoh: Track &amp; Field (Larian Pecut &amp; Asas)"></div><div class="g2"><div class="fg"><label>Hari Latihan<span class="req">*</span></label><input class="inp" id="m-pakej-edit-hari" type="text" placeholder="Contoh: Isnin &amp; Khamis"></div><div class="fg"><label>Yuran (RM)<span class="req">*</span></label><input class="inp" id="m-pakej-edit-yuran" type="number" placeholder="Contoh: 180"></div></div><div class="fg"><label>Sesi<span class="req">*</span></label><select class="inp" id="m-pakej-edit-sesi"><option>Pagi</option><option>Petang</option><option>Malam</option><option>Petang / Malam</option></select></div><div class="fg"><label>Poster Pakej</label><input type="file" id="m-pakej-edit-poster" accept="image/jpeg,image/png" style="display:none;" onchange="pilihPoster(this)"><div class="upload-zone" onclick="document.getElementById(&#39;m-pakej-edit-poster&#39;).click()"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><p>Klik untuk memuat naik poster</p><small>JPG atau PNG · 600x800px dicadangkan</small></div></div></div>
     <div class="modal-ft"><button class="btn btn-outline" onclick="closeModal(this.closest(&#39;.modal-bg&#39;).id)">Batal</button><button class="btn btn-primary" onclick="sahkanKemaskini(function(){simpanPakej(&#39;kemaskini&#39;)})">Simpan</button></div>
   </div>
 </div>
@@ -1448,7 +1448,7 @@ td:last-child{white-space:nowrap;}
       <div><div class="modal-title">Tambah Jurulatih</div><div class="modal-sub">Isi maklumat jurulatih baharu</div></div>
       <button class="modal-close" onclick="closeModal(&#39;modal-tambah-jurulatih&#39;)">✕</button>
     </div>
-    <div class="modal-body"><div class="fg"><label>Nama Penuh<span class="req">*</span></label><input class="inp" id="m-jurulatih-nama" type="text" placeholder="Nama penuh jurulatih"></div><div class="fg"><label>No. Kad Pengenalan<span class="req">*</span></label><input class="inp" id="m-jurulatih-kp" type="text" placeholder="Contoh: 850412-10-5566"></div><div class="g2"><div class="fg"><label>Tarikh Lahir<span class="req">*</span></label><input class="inp" id="m-jurulatih-tarikhlahir" type="date" placeholder=""></div><div class="fg"><label>Kepakaran<span class="req">*</span></label><select class="inp" id="m-jurulatih-kepakaran"><option>Pecut 100m</option><option>Pecut 200m</option><option>Lompat Jauh</option><option>Lompat Tinggi</option><option>Larian Jarak Jauh</option><option>Maraton</option></select></div></div><div class="fg"><label>Pakej Sukan<span class="req">*</span></label><select class="inp" id="m-jurulatih-pakej"></select></div><div class="g2"><div class="fg"><label>No. Telefon<span class="req">*</span></label><input class="inp" id="m-jurulatih-tel" type="tel" placeholder="012-xxxxxxx"></div><div class="fg"><label>E-mel<span class="req">*</span></label><input class="inp" id="m-jurulatih-emel" type="email" placeholder="nama@kosa.my"></div></div><hr class="divider"><p style="font-size:12.5px;font-weight:600;color:var(--tx2);margin-bottom:12px;">MAKLUMAT WARIS</p><div class="fg"><label>Nama Waris<span class="req">*</span></label><input class="inp" id="m-jurulatih-namawaris" type="text" placeholder="Nama waris terdekat"></div><div class="g2"><div class="fg"><label>No. Tel Waris<span class="req">*</span></label><input class="inp" id="m-jurulatih-telwaris" type="tel" placeholder="012-xxxxxxx"></div><div class="fg"><label>E-mel Waris</label><input class="inp" id="m-jurulatih-emelwaris" type="email" placeholder=""></div></div></div>
+    <div class="modal-body"><div class="fg"><label>Nama Penuh<span class="req">*</span></label><input class="inp" id="m-jurulatih-nama" type="text" placeholder="Nama penuh jurulatih"></div><div class="fg"><label>No. Kad Pengenalan<span class="req">*</span></label><input class="inp" id="m-jurulatih-kp" type="text" placeholder="Contoh: 850412-10-5566"></div><div class="g2"><div class="fg"><label>Tarikh Lahir<span class="req">*</span></label><input class="inp" id="m-jurulatih-tarikhlahir" type="date" placeholder=""></div><div class="fg"><label>Kepakaran<span class="req">*</span></label><select class="inp" id="m-jurulatih-kepakaran"><option>Pecut 100m</option><option>Pecut 200m</option><option>Lompat Jauh</option><option>Lompat Tinggi</option><option>Larian Jarak Jauh</option><option>Maraton</option></select></div></div><div class="fg"><label>Pakej Sukan<span class="req">*</span></label><select class="inp" id="m-jurulatih-pakej"></select></div><div class="g2"><div class="fg"><label>No. Telefon<span class="req">*</span></label><input class="inp" id="m-jurulatih-tel" type="tel" placeholder="012-xxxxxxx"></div><div class="fg"><label>E-mel<span class="req">*</span></label><input class="inp" id="m-jurulatih-emel" type="email" placeholder="nama@kosa.my"></div></div><hr class="divider"><p style="font-size:12.5px;font-weight:600;color:var(--tx2);margin-bottom:12px;">MAKLUMAT WARIS</p><div class="fg"><label>Nama Waris<span class="req">*</span></label><input class="inp" id="m-jurulatih-namawaris" type="text" placeholder="Nama waris terdekat"></div><div class="g2"><div class="fg"><label>No. Telefon Waris<span class="req">*</span></label><input class="inp" id="m-jurulatih-telwaris" type="tel" placeholder="012-xxxxxxx"></div><div class="fg"><label>E-mel Waris</label><input class="inp" id="m-jurulatih-emelwaris" type="email" placeholder=""></div></div></div>
     <div class="modal-ft"><button class="btn btn-outline" onclick="closeModal(this.closest(&#39;.modal-bg&#39;).id)">Batal</button><button class="btn btn-primary" onclick="simpanJurulatih(&#39;tambah&#39;)">Simpan</button></div>
   </div>
 </div>
@@ -1458,7 +1458,7 @@ td:last-child{white-space:nowrap;}
       <div><div class="modal-title">Kemaskini Maklumat Jurulatih</div><div class="modal-sub">Ubah butiran jurulatih yang dipilih</div></div>
       <button class="modal-close" onclick="closeModal(&#39;modal-kemaskini-jurulatih&#39;)">✕</button>
     </div>
-    <div class="modal-body"><div class="fg"><label>Nama Penuh<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-nama" type="text" placeholder="Nama penuh jurulatih"></div><div class="fg"><label>No. Kad Pengenalan<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-kp" type="text" placeholder="Contoh: 850412-10-5566"></div><div class="g2"><div class="fg"><label>Tarikh Lahir<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-tarikhlahir" type="date" placeholder=""></div><div class="fg"><label>Kepakaran<span class="req">*</span></label><select class="inp" id="m-jurulatih-edit-kepakaran"><option>Pecut 100m</option><option>Pecut 200m</option><option>Lompat Jauh</option><option>Lompat Tinggi</option><option>Larian Jarak Jauh</option><option>Maraton</option></select></div></div><div class="fg"><label>Pakej Sukan<span class="req">*</span></label><select class="inp" id="m-jurulatih-edit-pakej"></select></div><div class="g2"><div class="fg"><label>No. Telefon<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-tel" type="tel" placeholder="012-xxxxxxx"></div><div class="fg"><label>E-mel<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-emel" type="email" placeholder="nama@kosa.my"></div></div><hr class="divider"><p style="font-size:12.5px;font-weight:600;color:var(--tx2);margin-bottom:12px;">MAKLUMAT WARIS</p><div class="fg"><label>Nama Waris<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-namawaris" type="text" placeholder="Nama waris terdekat"></div><div class="g2"><div class="fg"><label>No. Tel Waris<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-telwaris" type="tel" placeholder="012-xxxxxxx"></div><div class="fg"><label>E-mel Waris</label><input class="inp" id="m-jurulatih-edit-emelwaris" type="email" placeholder=""></div></div></div>
+    <div class="modal-body"><div class="fg"><label>Nama Penuh<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-nama" type="text" placeholder="Nama penuh jurulatih"></div><div class="fg"><label>No. Kad Pengenalan<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-kp" type="text" placeholder="Contoh: 850412-10-5566"></div><div class="g2"><div class="fg"><label>Tarikh Lahir<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-tarikhlahir" type="date" placeholder=""></div><div class="fg"><label>Kepakaran<span class="req">*</span></label><select class="inp" id="m-jurulatih-edit-kepakaran"><option>Pecut 100m</option><option>Pecut 200m</option><option>Lompat Jauh</option><option>Lompat Tinggi</option><option>Larian Jarak Jauh</option><option>Maraton</option></select></div></div><div class="fg"><label>Pakej Sukan<span class="req">*</span></label><select class="inp" id="m-jurulatih-edit-pakej"></select></div><div class="g2"><div class="fg"><label>No. Telefon<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-tel" type="tel" placeholder="012-xxxxxxx"></div><div class="fg"><label>E-mel<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-emel" type="email" placeholder="nama@kosa.my"></div></div><hr class="divider"><p style="font-size:12.5px;font-weight:600;color:var(--tx2);margin-bottom:12px;">MAKLUMAT WARIS</p><div class="fg"><label>Nama Waris<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-namawaris" type="text" placeholder="Nama waris terdekat"></div><div class="g2"><div class="fg"><label>No. Telefon Waris<span class="req">*</span></label><input class="inp" id="m-jurulatih-edit-telwaris" type="tel" placeholder="012-xxxxxxx"></div><div class="fg"><label>E-mel Waris</label><input class="inp" id="m-jurulatih-edit-emelwaris" type="email" placeholder=""></div></div></div>
     <div class="modal-ft"><button class="btn btn-outline" onclick="closeModal(this.closest(&#39;.modal-bg&#39;).id)">Batal</button><button class="btn btn-primary" onclick="sahkanKemaskini(function(){simpanJurulatih(&#39;kemaskini&#39;)})">Simpan</button></div>
   </div>
 </div>
@@ -1536,7 +1536,7 @@ function rm0(n){return 'RM'+Number(n||0).toLocaleString('en-MY',{maximumFraction
 async function api(url,opts){
   var r=await fetch(url,Object.assign({credentials:'same-origin'},opts||{}));
   var j;
-  try{j=await r.json();}catch(e){throw new Error('Respons pelayan tidak sah. Semak log ralat Apache.');}
+  try{j=await r.json();}catch(e){throw new Error('Sistem menghadapi masalah. Sila cuba lagi.');}
   if(r.status===401&&SESI){
     SESI=null;simpanStorage('at_halaman',null);
     toast('Sesi anda telah tamat. Sila log masuk semula.');go('p-login');
@@ -1549,7 +1549,7 @@ function postJson(url,data){
 }
 function ralat(error,mesejLalai){
   console.error(error);
-  toast(error&&error.message&&error.message!=='Failed to fetch'?error.message:(mesejLalai||'Tidak dapat menghubungi server. Sila cuba lagi.'));
+  toast(error&&error.message&&error.message!=='Failed to fetch'?error.message:(mesejLalai||'Sistem tidak dapat dihubungi. Sila cuba lagi.'));
 }
 function bulanSemasaKod(offset){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+(offset||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
 function namaBulanKod(kod){var p=kod.split('-');return BULAN_MS[parseInt(p[1],10)-1]+' '+p[0];}
@@ -1660,7 +1660,7 @@ async function muatNaikBukti(pembayaranId,fail){
     var res=await api('api/upload-bukti.php',{method:'POST',body:fd});
     toast(res.message);
     return true;
-  }catch(error){ralat(error,'Gagal muat naik. Tidak dapat menghubungi server.');return false;}
+  }catch(error){ralat(error,'Gagal muat naik. Sistem tidak dapat dihubungi.');return false;}
 }
 async function hantarBukti(input){
   var d=INVOIS_BULAN_DATA[document.getElementById('bayar-bulan').value];
@@ -1754,12 +1754,12 @@ async function muatPakejDaftar(){
     // Buang pakej yang telah dipadam dan betulkan harga yang telah ditukar oleh admin.
     Array.from(sel.options).slice(1).forEach(function(o){
       var p=senarai.find(function(x){return x.nama_pakej==='Pakej '+o.value||x.nama_pakej===o.value;});
-      if(p)o.textContent=o.textContent.replace(/RM[\d,.]+\/bln$/,rm0(p.harga)+'/bln');else o.remove();
+      if(p)o.textContent=o.textContent.replace(/RM[\d,.]+\/bulan$/,rm0(p.harga)+'/bulan');else o.remove();
     });
     var ada=Array.from(sel.options).map(function(o){return o.value.indexOf('Pakej ')===0?o.value:'Pakej '+o.value;});
     senarai.forEach(function(p){
       if(ada.indexOf(p.nama_pakej)<0){
-        sel.add(new Option(p.nama_pakej+' ('+(p.sukan||'')+', '+(p.hari||'')+') — '+rm0(p.harga)+'/bln',p.nama_pakej));
+        sel.add(new Option(p.nama_pakej+' ('+(p.sukan||'')+', '+(p.hari||'')+') — '+rm0(p.harga)+'/bulan',p.nama_pakej));
         ada.push(p.nama_pakej);
       }
     });
@@ -1858,7 +1858,7 @@ async function loginAction() {
 
   } catch (error) {
     console.error(error);
-    toast('Tidak dapat menghubungi server. Pastikan Apache dan MySQL berjalan.');
+    toast('Sistem tidak dapat dihubungi. Sila cuba sebentar lagi.');
   } finally {
     if (button) button.disabled = false;
   }
@@ -1921,7 +1921,7 @@ async function logoutAction() {
 
   } catch (error) {
     console.error(error);
-    toast('Tidak dapat menghubungi server. Sila cuba lagi.');
+    toast('Sistem tidak dapat dihubungi. Sila cuba lagi.');
   }
 }
 
@@ -2118,7 +2118,7 @@ async function simpanProfilAtlet() {
 
   } catch (error) {
     console.error(error);
-    toast('Tidak dapat menghubungi server. Sila cuba lagi.');
+    toast('Sistem tidak dapat dihubungi. Sila cuba lagi.');
   }
 }
 
@@ -2169,7 +2169,7 @@ async function simpanKemaskiniAtlet() {
 
   } catch (error) {
     console.error(error);
-    toast('Tidak dapat menghubungi server. Sila cuba lagi.');
+    toast('Sistem tidak dapat dihubungi. Sila cuba lagi.');
   }
 }
 
@@ -2568,7 +2568,7 @@ function openReportPrestasi(){
     :'Prestasi atlet <b>menurun</b> dalam acara yang dinilai. Jurulatih disarankan menilai semula program latihan atlet.';
   var pk=PRESTASI_PAKEJ[athlete]||'-';
   var info=[['Nama Atlet',esc(PRESTASI_NAMA[athlete])],['Pakej',esc(pk)],['Hari Latihan',esc(hariPakej(pk))],['Perbandingan',esc(bi)+' dengan purata '+esc(bl)]];
-  showReportPreview('Graf Prestasi Atlet','Pencapaian bulan ini berbanding purata 3 bulan sebelum',
+  showReportPreview('Graf Prestasi Atlet','Pencapaian bulan ini berbanding purata 3 bulan sebelumnya',
     '<div class="rp-h">Ringkasan</div>'+stats+'<div class="rp-h">Graf Bulanan</div>'+graf+'<div class="rp-h">Butiran Pencapaian</div>'+jadual+
     '<div class="rp-ulasan"><b>Ulasan:</b>'+ulasan+'</div>',info);
 }
@@ -2588,7 +2588,7 @@ function openReportHadirIndividu(){
   var ulasan=s.pct==null?'Tiada rekod kehadiran dalam tempoh ini.'
     :s.pct>=80?'Kehadiran atlet <b>cemerlang</b> dan konsisten sepanjang tempoh ini.'
     :s.pct>=60?'Kehadiran atlet <b>sederhana</b>. Atlet digalakkan hadir dengan lebih konsisten.'
-    :'Kehadiran atlet <b>rendah</b> dan perlu perhatian. Ibu bapa/penjaga disarankan dimaklumkan.';
+    :'Kehadiran atlet <b>rendah</b> dan memerlukan perhatian. Ibu bapa atau penjaga wajar dimaklumkan.';
   var pk=HADIR_PAKEJ[athlete]||'-';
   var info=[['Nama Atlet',esc(HADIR_NAMA[athlete]||'-')],['Pakej',esc(pk)],['Hari &amp; Sesi Latihan',esc(hariPakej(pk))+' &middot; '+esc(String(HADIR_SESI[athlete]||'-'))],['Tempoh Laporan',formatTarikh(dari)+' &ndash; '+formatTarikh(hingga)]];
   showReportPreview('Laporan Kehadiran Atlet','Rekod kehadiran sesi latihan individu',
@@ -2664,7 +2664,7 @@ function markBayar(el,status){
   if(next==='tolak'){
     toast('Bukti pembayaran akan ditolak. Atlet perlu memuat naik bukti baharu.');
   }else if(next==='sah'&&tr.dataset.newReg==='true'){
-    toast('Pembayaran pendaftaran disahkan! Atlet kini aktif berdaftar.');
+    toast('Pembayaran pendaftaran disahkan! Atlet kini berdaftar.');
   }
   tr.dataset.status=next;
   BAYAR_DIRTY=true;
@@ -2837,7 +2837,7 @@ function grafGarisAcara(athlete,acara,laporan){
 }
 function grafGarisHtml(athlete,laporan){
   return '<div class="gt-grid">'+PRESTASI_ACARA.map(function(a){return grafGarisAcara(athlete,a,laporan);}).join('')+'</div>'+
-    '<div class="gt-nota">Garis naik = prestasi lebih baik. Garis putus-putus = purata 3 bulan sebelum ('+julatBulanPrestasi()+').</div>';
+    '<div class="gt-nota">Garis naik = prestasi lebih baik. Garis putus-putus = purata 3 bulan sebelumnya ('+julatBulanPrestasi()+').</div>';
 }
 function renderPrestasiGraf(){
   var athlete=document.getElementById('prestasi-athlete').value;
@@ -2869,7 +2869,7 @@ function cadanganAcaraHtml(d){
       '<td><div class="ca-bar"><div class="prog-wrap"><div class="prog" style="width:'+a.peratus+'%;background:'+(a.acara===d.cadangan?'var(--pri)':'var(--tx3)')+';"></div></div>'+a.diatasi+' / '+a.jumlah+'</div></td></tr>';
   }).join('');
   return utama+'<div class="ca-skrol"><table><thead><tr><th>Acara</th><th style="text-align:center;">Purata Atlet</th><th style="text-align:center;">Jangkaan Umur</th><th style="text-align:center;">Beza</th><th>Atlet Diatasi</th></tr></thead><tbody>'+baris+'</tbody></table></div>'+
-    '<div class="ca-nota">'+(d.sebaya<5?'<strong>Keyakinan rendah:</strong> hanya '+d.sebaya+' atlet lain yang hampir sebaya. ':'')+'Purata atlet = bulan ini dan 3 bulan sebelum. Cadangan sahaja, keputusan akhir oleh jurulatih.</div>';
+    '<div class="ca-nota">'+(d.sebaya<5?'<strong>Keyakinan rendah:</strong> hanya '+d.sebaya+' atlet lain yang hampir sebaya. ':'')+'Purata atlet = bulan ini dan 3 bulan sebelumnya. Cadangan sahaja, keputusan akhir oleh jurulatih.</div>';
 }
 function updatePrestasiKeseluruhan(){
   var acara=document.getElementById('prestasi-acara-filter').value;
@@ -2984,7 +2984,7 @@ async function loadPakej(){
         '<td style="color:var(--tx2);">'+esc(p.sukan)+'</td>'+
         '<td>'+esc(p.hari)+'</td>'+
         '<td>'+esc(p.sesi)+'</td>'+
-        '<td style="font-weight:500;">'+rm0(p.harga)+'/bln</td>'+
+        '<td style="font-weight:500;">'+rm0(p.harga)+'/bulan</td>'+
         '<td><button class="ic-btn" style="color:var(--pri-d)" onclick="pilihPakej('+p.id+')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button><button class="ic-btn" style="color:var(--rd)" onclick="pilihPadam(\'pakej\','+p.id+')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>';
     }).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--tx3);padding:24px;">Tiada pakej.</td></tr>';
   }catch(error){
@@ -3089,9 +3089,9 @@ function masaLalu(t){
   var saat=(Date.now()-new Date(String(t).replace(' ','T')).getTime())/1000;
   if(isNaN(saat))return '';
   if(saat<60)return 'baru sahaja';
-  if(saat<3600)return Math.floor(saat/60)+' minit lepas';
-  if(saat<86400)return Math.floor(saat/3600)+' jam lepas';
-  return Math.floor(saat/86400)+' hari lepas';
+  if(saat<3600)return Math.floor(saat/60)+' minit lalu';
+  if(saat<86400)return Math.floor(saat/3600)+' jam lalu';
+  return Math.floor(saat/86400)+' hari lalu';
 }
 async function muatkanDashboardAdmin(){
   try{
@@ -3389,7 +3389,7 @@ async function padamAtlet() {
 
   } catch (error) {
     console.error(error);
-    toast('Tidak dapat menghubungi server. Sila cuba lagi.');
+    toast('Sistem tidak dapat dihubungi. Sila cuba lagi.');
   }
 }
 

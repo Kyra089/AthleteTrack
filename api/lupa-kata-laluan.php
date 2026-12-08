@@ -10,7 +10,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     jawab(422, ['success' => false, 'message' => 'Sila masukkan alamat e-mel yang sah.']);
 }
 if (!emelDikonfigurasi()) {
-    jawab(503, ['success' => false, 'message' => 'Fungsi e-mel belum dikonfigurasi. Sila hubungi admin kelab untuk menetapkan semula kata laluan.']);
+    jawab(503, ['success' => false, 'message' => 'Fungsi e-mel belum tersedia. Sila hubungi admin kelab.']);
 }
 
 try {
@@ -53,5 +53,5 @@ try {
     jawab(200, ['success' => true, 'message' => 'Kata laluan baharu telah dihantar ke e-mel anda. Sila semak peti masuk.']);
 } catch (PDOException $e) {
     error_log('AthleteTrack forgot password error: ' . $e->getMessage());
-    jawab(500, ['success' => false, 'message' => 'Ralat pangkalan data. Sila cuba lagi.']);
+    jawab(500, ['success' => false, 'message' => 'Sistem menghadapi masalah. Sila cuba lagi.']);
 }

@@ -76,7 +76,7 @@ try {
     }
 
     if ($aksi !== 'tambah' && $aksi !== 'kemaskini') {
-        jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Aksi tidak sah.']);
+        jawab(422, ['success' => false, 'message' => 'Gagal kemaskini maklumat. Tindakan tidak sah.']);
     }
 
     $nama = normalPakej($_POST['nama_pakej'] ?? '');

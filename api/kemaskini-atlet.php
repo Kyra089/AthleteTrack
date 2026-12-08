@@ -48,7 +48,7 @@ if (
     $nama === '' || $noKp === '' || $tarikhLahir === '' ||
     $pakej === '' || $sesi === '' || $telefon === '' || $email === ''
 ) {
-    jawab(422, ['success' => false, 'message' => GAGAL . 'Sila lengkapkan semua maklumat (No. KP mesti 12 digit).']);
+    jawab(422, ['success' => false, 'message' => GAGAL . 'Sila lengkapkan semua maklumat (No. KP mestilah 12 digit).']);
 }
 
 if (!telefonSah($telefon)) {

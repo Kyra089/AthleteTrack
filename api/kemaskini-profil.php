@@ -51,7 +51,7 @@ if ($tukarPass) {
         jawab(422, ['success' => false, 'message' => GAGAL_PASS . 'Sila isi ketiga-tiga ruangan kata laluan.']);
     }
     if (strlen($passBaru) < 8) {
-        jawab(422, ['success' => false, 'message' => GAGAL_PASS . 'Kata laluan baharu mesti sekurang-kurangnya 8 aksara.']);
+        jawab(422, ['success' => false, 'message' => GAGAL_PASS . 'Kata laluan baharu mestilah sekurang-kurangnya 8 aksara.']);
     }
     if ($passBaru !== $passSahkan) {
         jawab(422, ['success' => false, 'message' => GAGAL_PASS . 'Pengesahan kata laluan baharu tidak sama.']);

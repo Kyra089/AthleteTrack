@@ -31,7 +31,7 @@ try {
     // Langkah 1: maklumat akaun.
     if ($semak === '' || $semak === 'akaun') {
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) gagal(GAGAL_AKAUN . 'Alamat e-mel tidak sah.');
-        if (strlen($password) < 8) gagal(GAGAL_AKAUN . 'Kata laluan mesti sekurang-kurangnya 8 aksara.');
+        if (strlen($password) < 8) gagal(GAGAL_AKAUN . 'Kata laluan mestilah sekurang-kurangnya 8 aksara.');
         if ($password !== $passwordSahkan) gagal(GAGAL_AKAUN . 'Pengesahan kata laluan tidak sama.');
         $stmt = $pdo->prepare('SELECT 1 FROM atlet WHERE email = ?');
         $stmt->execute([$email]);
@@ -44,7 +44,7 @@ try {
     if ($semak === '' || $semak === 'atlet') {
         if (!$pakej) gagal(GAGAL_FORMAT . 'Sila pilih pakej.');
         if ($nama === '') gagal(GAGAL_FORMAT . 'Sila isi nama penuh.');
-        if ($noKp === '') gagal(GAGAL_FORMAT . 'No. kad pengenalan mesti 12 digit (contoh: 010101-01-0101).');
+        if ($noKp === '') gagal(GAGAL_FORMAT . 'No. kad pengenalan mestilah 12 digit (contoh: 010101-01-0101).');
         if (!tarikhSah($tarikhLahir) || $tarikhLahir >= date('Y-m-d')) gagal(GAGAL_FORMAT . 'Tarikh lahir tidak sah.');
         if (!kpSepadan($noKp, $tarikhLahir)) gagal(GAGAL_FORMAT . 'No. kad pengenalan tidak sepadan dengan tarikh lahir.');
         if ($ralatUmur = ralatUmurPakej($pakej['nama_pakej'], $tarikhLahir)) gagal(GAGAL_FORMAT . $ralatUmur);
@@ -109,5 +109,5 @@ try {
     if ($pdo->inTransaction()) $pdo->rollBack();
     if ($e->getCode() === '23000') jawab(409, ['success'=>false,'message'=>GAGAL_AKAUN . 'No. kad pengenalan atau e-mel ini sudah didaftarkan.']);
     error_log('AthleteTrack registration error: '.$e->getMessage());
-    jawab(500, ['success'=>false,'message'=>'Ralat pangkalan data. Semak sambungan db.php dan jadual atlet.']);
+    jawab(500, ['success'=>false,'message'=>'Sistem menghadapi masalah. Sila cuba lagi.']);
 }

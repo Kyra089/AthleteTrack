@@ -88,6 +88,6 @@ try {
 
     jawab(500, [
         'success' => false,
-        'message' => 'Ralat pangkalan data semasa log masuk.'
+        'message' => 'Sistem menghadapi masalah. Sila cuba lagi.'
     ]);
 }

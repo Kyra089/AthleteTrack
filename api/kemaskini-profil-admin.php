@@ -29,7 +29,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 $noKp = $noKpInput === '' ? '' : normalKp($noKpInput);
 if ($noKpInput !== '' && $noKp === '') {
-    jawab(422, ['success' => false, 'message' => GAGAL_MAKLUMAT . 'No. kad pengenalan mesti 12 digit (contoh: 820609-01-5371).']);
+    jawab(422, ['success' => false, 'message' => GAGAL_MAKLUMAT . 'No. kad pengenalan mestilah 12 digit (contoh: 820609-01-5371).']);
 }
 if ($tarikhLahir !== '' && (!tarikhSah($tarikhLahir) || $tarikhLahir >= date('Y-m-d'))) {
     jawab(422, ['success' => false, 'message' => GAGAL_MAKLUMAT . 'Tarikh lahir tidak sah.']);
@@ -42,7 +42,7 @@ if ($tukarPass) {
         jawab(422, ['success' => false, 'message' => GAGAL_PASS . 'Sila isi ketiga-tiga ruangan kata laluan.']);
     }
     if (strlen($passBaru) < 8) {
-        jawab(422, ['success' => false, 'message' => GAGAL_PASS . 'Kata laluan baharu mesti sekurang-kurangnya 8 aksara.']);
+        jawab(422, ['success' => false, 'message' => GAGAL_PASS . 'Kata laluan baharu mestilah sekurang-kurangnya 8 aksara.']);
     }
     if ($passBaru !== $passSahkan) {
         jawab(422, ['success' => false, 'message' => GAGAL_PASS . 'Pengesahan kata laluan baharu tidak sama.']);
